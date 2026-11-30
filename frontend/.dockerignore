@@ -1,0 +1,12 @@
+.env
+.env.local
+.env.development
+.env.*.local
+!.env.production
+node_modules/
+dist/
+coverage/
+.vite/
+src/tests/
+*.test.ts
+*.test.tsx

@@ -114,70 +114,111 @@ export function ClusterDetailPage() {
         <h1 tabIndex={-1}>Cluster detail</h1>
         <ErrorBanner message={error || 'Cluster unavailable.'} onRetry={() => void loadDetail()} />
         <p>
-          <Link to="/clusters">Back to clusters</Link>
+          <Link to="/clusters" className="btn">
+            Back to clusters
+          </Link>
         </p>
       </div>
     );
   }
 
+  const repeatPct = Math.round(detail.repeat_rate * 100);
+  const shortId = detail.id.slice(0, 8).toUpperCase();
+
   return (
     <div>
-      <p style={{ marginTop: 0 }}>
-        <Link to="/clusters">Back to clusters</Link>
-      </p>
-      <h1 tabIndex={-1}>
-        {detail.department} — {detail.category}
-      </h1>
-      <p className="summary-def" style={{ marginBottom: '1rem' }}>
-        Area: {formatClusterArea(detail)} · Size: {detail.size} complaints · Span:{' '}
-        {new Date(detail.first_seen).toLocaleDateString('en-IN')} to{' '}
-        {new Date(detail.last_seen).toLocaleDateString('en-IN')} · Status: {detail.status}
-      </p>
-
-      <section aria-labelledby="signals-heading" className="card">
-        <h2 id="signals-heading" style={{ marginTop: 0 }}>
-          Recurrence signals
-        </h2>
-        <SignalMeter
-          label="Repeat rate"
-          rate={detail.repeat_rate}
-          meaning="Share of complaints filed within the repeat window after an earlier closure."
-        />
-        <SignalMeter
-          label="Reopen rate"
-          rate={detail.reopen_rate}
-          meaning="Share of complaints that were reopened at least once."
-        />
-        <SignalMeter
-          label="Closed but returned rate"
-          rate={detail.fast_close_return_rate}
-          meaning="Share of closed complaints that closed rapidly and were followed by a return."
-        />
-      </section>
-
-      <section aria-labelledby="hypothesis-heading" className="card">
-        <h2 id="hypothesis-heading" style={{ marginTop: 0 }}>
-          Root-cause hypothesis
-        </h2>
-        <p style={{ fontWeight: 600, marginBottom: '0.5rem' }}>Hypothesis, not a finding</p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
-          <span className="badge">
-            {detail.root_cause_label} ({detail.root_cause_code})
-          </span>
-          <ConfidenceBadge confidence={detail.confidence} lowConfidence={detail.low_confidence} />
+      <div className="breadcrumb-bar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+          <Link to="/overview">अवलोकन (Overview)</Link>
+          <span aria-hidden="true">/</span>
+          <Link to="/clusters">समस्या क्लस्टर (Clusters)</Link>
+          <span aria-hidden="true">/</span>
+          <strong style={{ color: 'var(--color-primary)' }}>Cluster #{shortId}</strong>
         </div>
-        <p>{detail.summary}</p>
-        <p className="summary-def">{detail.root_cause_description}</p>
-        {detail.source === 'rules' && (
-          <p className="notice-box" role="note" style={{ marginTop: '0.75rem', marginBottom: 0 }}>
-            This suggestion came from deterministic rules, not an AI model.
-          </p>
-        )}
+        <span className={repeatPct >= 40 ? 'badge badge-error' : 'badge badge-warn'}>
+          {repeatPct >= 40
+            ? 'CRITICAL REPEAT ANOMALY (गंभीर पुनरावृत्ति)'
+            : `STATUS: ${detail.status.toUpperCase()}`}
+        </span>
+      </div>
+
+      <section className="card" aria-label="Cluster overview">
+        <div className="eyebrow-row" style={{ marginBottom: '0.5rem' }}>
+          <span className="eyebrow-badge eyebrow-badge-primary">ANALYTIC CLUSTER</span>
+          <span className="eyebrow-badge">{detail.department}</span>
+        </div>
+
+        <h1 tabIndex={-1} style={{ fontSize: '1.65rem', marginBottom: '0.5rem' }}>
+          {detail.department} — {detail.category}
+        </h1>
+
+        <p className="summary-def" style={{ marginBottom: '0.85rem' }}>
+          Area: {formatClusterArea(detail)} · Size: {detail.size} complaints · Span:{' '}
+          {new Date(detail.first_seen).toLocaleDateString('en-IN')} to{' '}
+          {new Date(detail.last_seen).toLocaleDateString('en-IN')} · Status: {detail.status}
+        </p>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <span className="badge">Area: {formatClusterArea(detail)}</span>
+          <span className="badge">Complaints: {detail.size}</span>
+          <span className={repeatPct >= 40 ? 'badge badge-error' : 'badge'}>
+            Repeat Rate: {repeatPct}%
+          </span>
+          <span className="badge">Impact Score: {detail.impact.toFixed(1)}</span>
+        </div>
       </section>
+
+      <div className="detail-grid-2col">
+        <section aria-labelledby="signals-heading" className="card" style={{ marginBottom: 0 }}>
+          <h2 id="signals-heading" style={{ marginTop: 0 }}>
+            Recurrence signals (पहचान किए गए संकेत)
+          </h2>
+          <SignalMeter
+            label="Repeat rate"
+            rate={detail.repeat_rate}
+            meaning="Share of complaints filed within the repeat window after an earlier closure."
+          />
+          <SignalMeter
+            label="Reopen rate"
+            rate={detail.reopen_rate}
+            meaning="Share of complaints that were reopened at least once."
+          />
+          <SignalMeter
+            label="Closed but returned rate"
+            rate={detail.fast_close_return_rate}
+            meaning="Share of closed complaints that closed rapidly and were followed by a return."
+          />
+        </section>
+
+        <section aria-labelledby="hypothesis-heading" className="card" style={{ marginBottom: 0 }}>
+          <h2 id="hypothesis-heading" style={{ marginTop: 0 }}>
+            Root-cause hypothesis (मूल कारण परिकल्पना)
+          </h2>
+          <p style={{ fontWeight: 700, color: 'var(--color-secondary)', marginBottom: '0.5rem' }}>
+            Hypothesis, not a finding
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
+            <span className="badge badge-primary">
+              {detail.root_cause_label} ({detail.root_cause_code})
+            </span>
+            <ConfidenceBadge
+              confidence={detail.confidence}
+              lowConfidence={detail.low_confidence}
+            />
+          </div>
+          <p style={{ fontWeight: 500 }}>{detail.summary}</p>
+          <p className="summary-def">{detail.root_cause_description}</p>
+          {detail.source === 'rules' && (
+            <p className="notice-box" role="note" style={{ marginTop: '0.75rem', marginBottom: 0 }}>
+              This suggestion came from deterministic rules, not an AI model.
+            </p>
+          )}
+        </section>
+      </div>
 
       <section aria-labelledby="evidence-heading" className="card">
         <h2 id="evidence-heading" style={{ marginTop: 0 }}>
-          Cited evidence complaints
+          Cited evidence complaints (संबद्ध शिकायत साक्ष्य)
         </h2>
         {detail.evidence_visible < detail.evidence_total && (
           <p className="notice-box" role="note">

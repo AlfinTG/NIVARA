@@ -162,7 +162,7 @@ describe('MapPage', () => {
     vi.mocked(geoApi.getRepeatIntensity).mockResolvedValue(emptyGeoResponse);
     renderMap();
     await waitFor(() => {
-      expect(screen.getByText(/no geographic data/i)).toBeInTheDocument();
+      expect(screen.getByText(/no area data/i)).toBeInTheDocument();
     });
   });
 
@@ -235,7 +235,7 @@ describe('MapPage', () => {
     });
   });
 
-  it('selecting a grid cell filters the table', async () => {
+  it('selecting a grid cell filters the table and sets aria-pressed', async () => {
     const user = userEvent.setup();
     renderMap();
     await waitFor(() => {
@@ -244,14 +244,69 @@ describe('MapPage', () => {
     // Before selection, all 3 rows in table
     expect(screen.getAllByRole('row').length).toBe(sampleCells.length + 1); // +1 for header
 
-    // Click the W-01 cell
-    const btn = screen.getByRole('button', { name: /W-01/i });
+    // Click the W-01 cell using its accessible name
+    const btn = screen.getByRole('button', {
+      name: 'Ward W-01, 60 percent repeat rate, High, 10 complaints',
+    });
+    expect(btn).toHaveAttribute('aria-pressed', 'false');
     await user.click(btn);
+    expect(btn).toHaveAttribute('aria-pressed', 'true');
 
     // After selection, only 1 data row
     await waitFor(() => {
       expect(screen.getAllByRole('row').length).toBe(2); // header + 1
     });
+  });
+
+  it('renders block rows, tile text lines, legend list, and sortable table', async () => {
+    const user = userEvent.setup();
+    renderMap();
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'Block Block-A' })).toBeInTheDocument();
+    });
+    expect(screen.getByRole('heading', { name: 'Block Block-B' })).toBeInTheDocument();
+
+    // Tile lines: ward code, percentage, intensity, complaint count
+    expect(screen.getByText('10 complaints')).toBeInTheDocument();
+    expect(screen.getByText('4 complaints')).toBeInTheDocument();
+
+    // Legend list
+    const legend = screen.getByRole('list', { name: 'Repeat intensity legend' });
+    expect(legend).toHaveTextContent('Low (<25%)');
+    expect(legend).toHaveTextContent('Medium (25–49%)');
+    expect(legend).toHaveTextContent('High (≥50%)');
+    expect(legend).toHaveTextContent('No data');
+
+    // Sortable table header
+    const districtSortBtn = screen.getByRole('button', { name: 'District' });
+    await user.click(districtSortBtn);
+    expect(districtSortBtn.closest('th')).toHaveAttribute('aria-sort', 'ascending');
+  });
+
+  it('shows partial data notice when repeat_rate is null', async () => {
+    vi.mocked(geoApi.getRepeatIntensity).mockResolvedValue({
+      cells: [
+        {
+          district: 'Bhopal',
+          block: 'D1-B1',
+          ward: 'D1-B1-W01',
+          complaint_count: 3,
+          repeat_count: 0,
+          repeat_rate: null,
+        },
+      ],
+      total_cells: 1,
+      synthetic: true,
+    });
+    renderMap();
+    await waitFor(() => {
+      expect(screen.getByRole('note')).toHaveTextContent(/partial data/i);
+    });
+    expect(
+      screen.getByRole('button', {
+        name: 'Ward D1-B1-W01, No data repeat rate, No data, 3 complaints',
+      })
+    ).toBeInTheDocument();
   });
 
   it('shows synthetic note', async () => {

@@ -8,11 +8,11 @@ import { EmptyState } from '../components/EmptyState';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { InterventionCard } from '../components/InterventionCard';
 
-const BOARD_COLUMNS: { status: InterventionStatus; title: string }[] = [
-  { status: 'proposed', title: 'Proposed' },
-  { status: 'accepted', title: 'Accepted' },
-  { status: 'in_progress', title: 'In progress' },
-  { status: 'done', title: 'Done' },
+const BOARD_COLUMNS: { status: InterventionStatus; title: string; subtitle: string }[] = [
+  { status: 'proposed', title: 'प्रस्तावित / Proposed', subtitle: 'Departmental Hypothesis' },
+  { status: 'accepted', title: 'स्वीकृत / Accepted', subtitle: 'Approved for Execution' },
+  { status: 'in_progress', title: 'प्रगति में / In progress', subtitle: 'Field Deployment' },
+  { status: 'done', title: 'पूर्ण / Done', subtitle: 'Outcome Measured' },
 ];
 
 const ALL_STATUSES: InterventionStatus[] = [
@@ -89,17 +89,61 @@ export function InterventionsPage() {
   }
 
   const droppedItems = items.filter((it) => it.status === 'dropped');
+  const activeCount = items.filter(
+    (it) => it.status === 'proposed' || it.status === 'accepted' || it.status === 'in_progress'
+  ).length;
+  const doneItems = items.filter((it) => it.status === 'done');
+  const measuredItems = doneItems.filter(
+    (it) => it.baseline_repeat_rate !== null && it.post_repeat_rate !== null
+  );
+  const avgRepeatDeltaPct =
+    measuredItems.length > 0
+      ? Math.round(
+          (measuredItems.reduce(
+            (sum, it) => sum + ((it.post_repeat_rate ?? 0) - (it.baseline_repeat_rate ?? 0)),
+            0
+          ) /
+            measuredItems.length) *
+            100
+        )
+      : null;
 
   return (
     <div>
-      <h1 tabIndex={-1}>Interventions</h1>
-      <p className="summary-def" style={{ marginBottom: '1rem' }}>
-        Track preventive actions from proposal to completion.
-      </p>
+      <div className="page-hero">
+        <div>
+          <div className="eyebrow-row">
+            <span className="eyebrow-badge eyebrow-badge-primary">CIVIC RESOLUTION LIFECYCLE</span>
+            <span className="eyebrow-meta">प्रशासनिक कार्यवाही व सुधार बोर्ड</span>
+          </div>
+          <h1 tabIndex={-1}>Interventions</h1>
+          <p className="summary-def">
+            Track structural preventive actions from departmental root-cause hypothesis to verified
+            citizen outcome.
+          </p>
+        </div>
+
+        <div className="stats-strip" aria-label="Intervention summary statistics">
+          <div className="stats-strip-item">
+            <span className="stats-strip-val">{activeCount}</span>
+            <span className="stats-strip-lbl">Active Measures</span>
+          </div>
+          <div className="stats-strip-item">
+            <span className="stats-strip-val" style={{ color: 'var(--color-secondary)' }}>
+              {avgRepeatDeltaPct !== null ? `${avgRepeatDeltaPct}%` : '—'}
+            </span>
+            <span className="stats-strip-lbl">Avg Repeat Change</span>
+          </div>
+          <div className="stats-strip-item">
+            <span className="stats-strip-val">{doneItems.length}</span>
+            <span className="stats-strip-lbl">Verified Closes</span>
+          </div>
+        </div>
+      </div>
 
       <div className="filters-bar" role="region" aria-label="Intervention filters">
         <div className="field-group" style={{ marginBottom: 0 }}>
-          <label htmlFor="filter-intervention-status">Status</label>
+          <label htmlFor="filter-intervention-status">Status / स्थिति</label>
           <select
             id="filter-intervention-status"
             value={statusFilter}
@@ -145,9 +189,15 @@ export function InterventionsPage() {
                   className="board-column"
                   aria-labelledby={headingId}
                 >
-                  <h2 id={headingId} style={{ marginTop: 0 }}>
-                    {col.title} ({colItems.length})
-                  </h2>
+                  <div className="board-column-header">
+                    <div>
+                      <h2 id={headingId}>{col.title}</h2>
+                      <span style={{ fontSize: '0.7rem', color: 'var(--color-text-secondary)' }}>
+                        {col.subtitle}
+                      </span>
+                    </div>
+                    <span className="badge badge-primary">{colItems.length}</span>
+                  </div>
                   {colItems.length === 0 ? (
                     <p className="summary-def">None in this stage.</p>
                   ) : (

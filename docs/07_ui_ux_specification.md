@@ -25,7 +25,7 @@ A left navigation with a skip-to-content link; the current page is marked with `
 ## 4. Screens
 
 ### 4.1 Sign in
-Email and password, clear error text, no hint about which field was wrong beyond a generic message.
+Email and password, clear error text, no hint about which field was wrong beyond a generic message. When `VITE_SHOW_DEMO_ACCOUNTS=true`, a labeled "Demo accounts" panel appears on the right side (stacked below on narrow screens) listing the seeded synthetic reviewer accounts (`officer`, `supervisor`, `admin`) with their scope descriptions, the optional `VITE_DEMO_PASSWORD` (if set), and a "Fill sign-in form" button per role that populates the inputs without auto-submitting.
 
 ### 4.2 Overview: the fix-first queue
 - Top row: summary figures (in Phase 6: two tiles — **Clusters to review** and **Clusters in scope**; remaining tiles and alerts side panel arrive in Phase 8), each with a one-line definition.
@@ -52,7 +52,7 @@ Filters for department, district, root cause and status (language filter omitted
 Columns: Proposed, Accepted, In progress, Done, with a Dropped list shown below the columns. Each card shows action, owner role, due date, and for completed ones the before and after repeat rates with window counts (or a pending-data note when the follow-up window is not covered by the data) and a plain note that this shows association, not proof. Status moves use role-filtered action buttons (no drag-and-drop).
 
 ### 4.7 Map
-A schematic shaded grid grouped by district and block: one cell per area, shaded by repeat rate, with a legend and the complaint count inside each cell (never color alone). An identical data table is rendered alongside/below it. Selecting a cell or area filters the cluster list via URL query (`?area=...`). **Deviation:** No Leaflet or geographic basemap is used because ward codes are fictional and no real coordinates exist (docs 06, 08, 13).
+A schematic tile map grouped by district with one labelled row per block and one tile per ward. Each tile shows the ward code, repeat rate percentage, intensity level with an icon (`Low` <25%, `Medium` 25–49%, `High` ≥50%, `No data`), and complaint count (never colour alone). A legend lists each level with a swatch, icon, and threshold. A sortable area data table is rendered beside the tiles on wide screens and below on narrow screens. Selecting a tile sets `aria-pressed`, filters the table, and supports filtering the cluster list via URL query (`?area=...`). **Deviation:** No Leaflet or geographic basemap is used because ward codes are fictional and no real coordinates exist (docs 06, 08, 13).
 
 ### 4.8 Alerts
 List with severity, cluster link, time raised, and Acknowledge.

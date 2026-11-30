@@ -44,6 +44,7 @@ Every control below traces to one of these.
 - **Model calls:** only redacted text is sent to any external model. If a deployment cannot send data externally, the rule-based adapter runs alone.
 - **Retention:** demo data is synthetic and resettable; a pilot would set retention with the department.
 - **Access:** officers see their district; supervisors their department; admins see audit and users.
+- **Demo sign-in panel:** demo credentials are shown on the sign-in screen only when `VITE_SHOW_DEMO_ACCOUNTS` is `"true"`, are for synthetic demo data only, and must be rotated after judging.
 
 ## 5. Human oversight
 - Every root-cause output is a **hypothesis** that an officer can accept, edit or reject.

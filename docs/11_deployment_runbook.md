@@ -8,12 +8,12 @@ Hosting plans, free-tier limits and CLI commands change often. Check each provid
 
 | Part | Recommended | Notes |
 |---|---|---|
-| Frontend | A static host such as Vercel or Netlify | Build with Vite; set the API base URL as a build variable |
-| Backend | A container host such as Render, Railway or Fly.io | Run the FastAPI app from the Dockerfile |
-| Database | Hosted Postgres (for example Neon or Supabase) | Many free container hosts have an ephemeral disk, so SQLite data can vanish on restart |
-| Local and fallback | docker-compose on your laptop | The guaranteed demo path |
+| Frontend | Google Cloud Run (`frontend/Dockerfile`, nginx on port `8080`) | Build with `VITE_API_BASE_URL` set to the backend Cloud Run URL |
+| Backend | Google Cloud Run (`backend/Dockerfile`, uvicorn on `0.0.0.0:$PORT`) | Non-root user; secrets mounted via Google Secret Manager |
+| Database | Neon Postgres (`sslmode=require`) | Serverless Postgres; preserves data across Cloud Run scale-to-zero |
+| Local and fallback | `docker-compose` on your laptop | Runs Postgres 16 + backend + frontend locally |
 
-**Decision:** deploy with Postgres for the public link, and keep a docker-compose build for local use. If time is short, ship a seeded read-mostly database and say so.
+**Decision:** deploy backend and frontend as separate Cloud Run services backed by Neon Postgres and Google Secret Manager, and keep `docker-compose.yml` for local full-stack parity.
 
 ## 2. Important constraints
 - **Memory:** an embedding model may not fit small free instances. Plan: precompute embeddings and cluster results for the seed data, and run the live pipeline only on small uploads. Keep the TF-IDF fallback enabled so the app never fails on model load.
@@ -24,7 +24,7 @@ Hosting plans, free-tier limits and CLI commands change often. Check each provid
 
 | Variable | Purpose | Example or note |
 |---|---|---|
-| DATABASE_URL | Database connection | Postgres URL in production |
+| DATABASE_URL | Database connection | Neon Postgres URL with `?sslmode=require` |
 | JWT_SECRET | Token signing | Long random value |
 | JWT_EXPIRE_MINUTES | Token lifetime | Short, for example 60 |
 | GEMINI_API_KEY | LLM access | Optional; fallback if absent |
@@ -43,6 +43,8 @@ Hosting plans, free-tier limits and CLI commands change often. Check each provid
 | RANDOM_SEED | Seed for deterministic evaluation and pipeline runs | Default 42 |
 | SALT_SECRET | Hashing source references | Long random value |
 | VITE_API_BASE_URL | Frontend build variable | Backend URL |
+| VITE_SHOW_DEMO_ACCOUNTS | Show reviewer demo accounts panel on sign-in | `true` or `false` (default off) |
+| VITE_DEMO_PASSWORD | Demo password displayed/filled in the sign-in panel | Synthetic demo only; rotate after judging |
 | DEMO_USER_PASSWORD | Initial password for demo accounts in seed script | Development / demo only |
 
 `.env.example` lists every name with no values.
@@ -62,15 +64,22 @@ Hosting plans, free-tier limits and CLI commands change often. Check each provid
 4. Run the seed script to create users, taxonomy, and sample data.
 5. Open the frontend and sign in with a seeded account.
 
-## 6. Production deployment steps
-1. Create the Postgres database and note its URL.
-2. Create the backend service from the repository; set the environment variables; set the start command for the app server; set the health check path to `/health`.
-3. Run migrations against the production database once.
-4. Run the seed script once.
-5. Deploy the frontend with the backend URL set.
-6. Update `ALLOWED_ORIGINS` with the final frontend URL and redeploy the backend.
-7. Run the smoke tests below.
-8. Record the deployed URLs and the commit hash used.
+## 6. Production deployment steps (Google Cloud Run + Secret Manager + Neon)
+1. Create a Neon Postgres database and copy its connection string (with `?sslmode=require`).
+2. Store secrets (`DATABASE_URL`, `JWT_SECRET`, `SALT_SECRET`, and optionally `GEMINI_API_KEY` and `DEMO_USER_PASSWORD`) in **Google Secret Manager**.
+3. Build and deploy the **backend** Cloud Run service from `backend/Dockerfile`, binding `0.0.0.0:$PORT` (default `8080`), mounting the Secret Manager secrets as environment variables, and configuring the startup/health probe on `/health`.
+4. Run Alembic migrations against Neon once from a machine/job with the `DATABASE_URL` secret:
+   ```powershell
+   backend\.venv\Scripts\alembic.exe -c backend\alembic.ini upgrade head
+   ```
+5. Run the seed script once against Neon to load reference data, demo users, synthetic CSV, precomputed clusters, and the demo intervention:
+   ```powershell
+   backend\.venv\Scripts\python.exe backend\scripts\seed.py --load-sample --run-pipeline --demo-intervention
+   ```
+6. Build and deploy the **frontend** Cloud Run service from `frontend/Dockerfile` with `--build-arg VITE_API_BASE_URL=<BACKEND_CLOUD_RUN_URL>` (nginx listens on port `8080` with `try_files` SPA fallback).
+7. Update `ALLOWED_ORIGINS` on the backend Cloud Run service to `<FRONTEND_CLOUD_RUN_URL>` and redeploy/update revision.
+8. Run the smoke tests below.
+9. Record the deployed URLs and the commit hash used.
 
 ## 7. Smoke tests (run after every deploy)
 
