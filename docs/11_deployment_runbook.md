@@ -35,6 +35,7 @@ Hosting plans, free-tier limits and CLI commands change often. Check each provid
 | LOCATION_DOMINANCE_THRESHOLD | Share of complaints needed to locate a cluster at ward or block | Default 0.6 |
 | SALT_SECRET | Hashing source references | Long random value |
 | VITE_API_BASE_URL | Frontend build variable | Backend URL |
+| DEMO_USER_PASSWORD | Initial password for demo accounts in seed script | Development / demo only |
 
 `.env.example` lists every name with no values.
 
