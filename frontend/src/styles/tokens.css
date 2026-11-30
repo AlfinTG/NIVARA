@@ -1,0 +1,77 @@
+:root {
+  /* Colors with WCAG AA/AAA contrast */
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-border: #cbd5e1;
+  --color-banner-bg: #fef3c7;
+  --color-banner-text: #78350f;
+  --color-focus: #1d4ed8;
+
+  /* Spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+
+  /* Type scale */
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --line-height-normal: 1.5;
+  --line-height-tight: 1.25;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+}
+
+.skip-link {
+  position: absolute;
+  top: -999px;
+  left: var(--spacing-4);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  padding: var(--spacing-2) var(--spacing-4);
+  border: 1px solid var(--color-border);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: var(--spacing-4);
+  outline: 2px solid var(--color-focus);
+}
+
+.app-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.demo-banner {
+  background-color: var(--color-banner-bg);
+  color: var(--color-banner-text);
+  padding: var(--spacing-2) var(--spacing-4);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+main {
+  padding: var(--spacing-6);
+}
+
+h1 {
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-height-tight);
+  margin: 0;
+}

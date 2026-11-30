@@ -1,0 +1,49 @@
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+ENV/
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+backend/dist/
+backend/build/
+.pytest_cache/
+.ruff_cache/
+
+# Frontend build outputs and caches
+dist/
+frontend/dist/
+.vite/
+frontend/.vite/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Data dumps
+*.dump
+*.sql
+data/dumps/
+
+# Synthetic data output is committed
+!data/output/*.csv
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
