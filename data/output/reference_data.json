@@ -1,0 +1,796 @@
+{
+  "departments": [
+    {
+      "name": "Water Supply"
+    },
+    {
+      "name": "Sanitation and Solid Waste"
+    },
+    {
+      "name": "Social Welfare pensions"
+    }
+  ],
+  "categories": [
+    {
+      "department": "Water Supply",
+      "name": "No Water Supply",
+      "standard_days": 2
+    },
+    {
+      "department": "Water Supply",
+      "name": "Pipe Leakage & Burst",
+      "standard_days": 3
+    },
+    {
+      "department": "Water Supply",
+      "name": "Contaminated Water",
+      "standard_days": 2
+    },
+    {
+      "department": "Water Supply",
+      "name": "Billing & Meter Issue",
+      "standard_days": 7
+    },
+    {
+      "department": "Sanitation and Solid Waste",
+      "name": "Garbage Collection Delay",
+      "standard_days": 2
+    },
+    {
+      "department": "Sanitation and Solid Waste",
+      "name": "Drainage Blockage",
+      "standard_days": 4
+    },
+    {
+      "department": "Sanitation and Solid Waste",
+      "name": "Street Sweeping",
+      "standard_days": 3
+    },
+    {
+      "department": "Social Welfare pensions",
+      "name": "Pension Not Credited",
+      "standard_days": 15
+    },
+    {
+      "department": "Social Welfare pensions",
+      "name": "Eligibility & Verification",
+      "standard_days": 10
+    },
+    {
+      "department": "Social Welfare pensions",
+      "name": "Application Status Inquiry",
+      "standard_days": 7
+    }
+  ],
+  "districts": [
+    {
+      "code": "D1",
+      "name": "Bhopal"
+    },
+    {
+      "code": "D2",
+      "name": "Indore"
+    },
+    {
+      "code": "D3",
+      "name": "Jabalpur"
+    },
+    {
+      "code": "D4",
+      "name": "Gwalior"
+    },
+    {
+      "code": "D5",
+      "name": "Ujjain"
+    }
+  ],
+  "blocks": [
+    {
+      "code": "D1-B1",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B2",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B3",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D2-B1",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B2",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B3",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D3-B1",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B2",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B3",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D4-B1",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B2",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B3",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D5-B1",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B2",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B3",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    }
+  ],
+  "wards": [
+    {
+      "code": "D1-B1-W01",
+      "block_code": "D1-B1",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B1-W02",
+      "block_code": "D1-B1",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B1-W03",
+      "block_code": "D1-B1",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B1-W04",
+      "block_code": "D1-B1",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B1-W05",
+      "block_code": "D1-B1",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B1-W06",
+      "block_code": "D1-B1",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B1-W07",
+      "block_code": "D1-B1",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B2-W01",
+      "block_code": "D1-B2",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B2-W02",
+      "block_code": "D1-B2",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B2-W03",
+      "block_code": "D1-B2",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B2-W04",
+      "block_code": "D1-B2",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B2-W05",
+      "block_code": "D1-B2",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B2-W06",
+      "block_code": "D1-B2",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B2-W07",
+      "block_code": "D1-B2",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B3-W01",
+      "block_code": "D1-B3",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B3-W02",
+      "block_code": "D1-B3",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B3-W03",
+      "block_code": "D1-B3",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B3-W04",
+      "block_code": "D1-B3",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B3-W05",
+      "block_code": "D1-B3",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B3-W06",
+      "block_code": "D1-B3",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D1-B3-W07",
+      "block_code": "D1-B3",
+      "district_code": "D1",
+      "district_name": "Bhopal"
+    },
+    {
+      "code": "D2-B1-W01",
+      "block_code": "D2-B1",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B1-W02",
+      "block_code": "D2-B1",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B1-W03",
+      "block_code": "D2-B1",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B1-W04",
+      "block_code": "D2-B1",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B1-W05",
+      "block_code": "D2-B1",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B1-W06",
+      "block_code": "D2-B1",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B1-W07",
+      "block_code": "D2-B1",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B2-W01",
+      "block_code": "D2-B2",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B2-W02",
+      "block_code": "D2-B2",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B2-W03",
+      "block_code": "D2-B2",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B2-W04",
+      "block_code": "D2-B2",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B2-W05",
+      "block_code": "D2-B2",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B2-W06",
+      "block_code": "D2-B2",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B2-W07",
+      "block_code": "D2-B2",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B3-W01",
+      "block_code": "D2-B3",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B3-W02",
+      "block_code": "D2-B3",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B3-W03",
+      "block_code": "D2-B3",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B3-W04",
+      "block_code": "D2-B3",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B3-W05",
+      "block_code": "D2-B3",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B3-W06",
+      "block_code": "D2-B3",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D2-B3-W07",
+      "block_code": "D2-B3",
+      "district_code": "D2",
+      "district_name": "Indore"
+    },
+    {
+      "code": "D3-B1-W01",
+      "block_code": "D3-B1",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B1-W02",
+      "block_code": "D3-B1",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B1-W03",
+      "block_code": "D3-B1",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B1-W04",
+      "block_code": "D3-B1",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B1-W05",
+      "block_code": "D3-B1",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B1-W06",
+      "block_code": "D3-B1",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B1-W07",
+      "block_code": "D3-B1",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B2-W01",
+      "block_code": "D3-B2",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B2-W02",
+      "block_code": "D3-B2",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B2-W03",
+      "block_code": "D3-B2",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B2-W04",
+      "block_code": "D3-B2",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B2-W05",
+      "block_code": "D3-B2",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B2-W06",
+      "block_code": "D3-B2",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B2-W07",
+      "block_code": "D3-B2",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B3-W01",
+      "block_code": "D3-B3",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B3-W02",
+      "block_code": "D3-B3",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B3-W03",
+      "block_code": "D3-B3",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B3-W04",
+      "block_code": "D3-B3",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B3-W05",
+      "block_code": "D3-B3",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B3-W06",
+      "block_code": "D3-B3",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D3-B3-W07",
+      "block_code": "D3-B3",
+      "district_code": "D3",
+      "district_name": "Jabalpur"
+    },
+    {
+      "code": "D4-B1-W01",
+      "block_code": "D4-B1",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B1-W02",
+      "block_code": "D4-B1",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B1-W03",
+      "block_code": "D4-B1",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B1-W04",
+      "block_code": "D4-B1",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B1-W05",
+      "block_code": "D4-B1",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B1-W06",
+      "block_code": "D4-B1",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B1-W07",
+      "block_code": "D4-B1",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B2-W01",
+      "block_code": "D4-B2",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B2-W02",
+      "block_code": "D4-B2",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B2-W03",
+      "block_code": "D4-B2",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B2-W04",
+      "block_code": "D4-B2",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B2-W05",
+      "block_code": "D4-B2",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B2-W06",
+      "block_code": "D4-B2",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B2-W07",
+      "block_code": "D4-B2",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B3-W01",
+      "block_code": "D4-B3",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B3-W02",
+      "block_code": "D4-B3",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B3-W03",
+      "block_code": "D4-B3",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B3-W04",
+      "block_code": "D4-B3",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B3-W05",
+      "block_code": "D4-B3",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B3-W06",
+      "block_code": "D4-B3",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D4-B3-W07",
+      "block_code": "D4-B3",
+      "district_code": "D4",
+      "district_name": "Gwalior"
+    },
+    {
+      "code": "D5-B1-W01",
+      "block_code": "D5-B1",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B1-W02",
+      "block_code": "D5-B1",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B1-W03",
+      "block_code": "D5-B1",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B1-W04",
+      "block_code": "D5-B1",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B1-W05",
+      "block_code": "D5-B1",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B1-W06",
+      "block_code": "D5-B1",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B1-W07",
+      "block_code": "D5-B1",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B2-W01",
+      "block_code": "D5-B2",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B2-W02",
+      "block_code": "D5-B2",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B2-W03",
+      "block_code": "D5-B2",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B2-W04",
+      "block_code": "D5-B2",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B2-W05",
+      "block_code": "D5-B2",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B2-W06",
+      "block_code": "D5-B2",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B2-W07",
+      "block_code": "D5-B2",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B3-W01",
+      "block_code": "D5-B3",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B3-W02",
+      "block_code": "D5-B3",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B3-W03",
+      "block_code": "D5-B3",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B3-W04",
+      "block_code": "D5-B3",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B3-W05",
+      "block_code": "D5-B3",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B3-W06",
+      "block_code": "D5-B3",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    },
+    {
+      "code": "D5-B3-W07",
+      "block_code": "D5-B3",
+      "district_code": "D5",
+      "district_name": "Ujjain"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "seed": 42,
+  "end_date": "2026-11-01T18:00:00Z",
+  "e1_date_d": "2026-08-09T18:00:00Z",
+  "p8_spike_start": "2026-06-13T18:00:00Z",
+  "p8_spike_end": "2026-06-27T18:00:00Z",
+  "total_rows": 8000,
+  "pattern_counts": {
+    "P1": 448,
+    "P2": 448,
+    "P3": 448,
+    "P4": 448,
+    "P5": 400,
+    "P7": 400,
+    "P8": 208,
+    "P9": 400,
+    "background": 4800
+  },
+  "language_counts": {
+    "hi": 3554,
+    "en": 2862,
+    "mixed": 1584
+  },
+  "fake_pii_count": 635,
+  "districts": [
+    "Bhopal",
+    "Indore",
+    "Jabalpur",
+    "Gwalior",
+    "Ujjain"
+  ],
+  "categories": [
+    "No Water Supply",
+    "Pipe Leakage & Burst",
+    "Contaminated Water",
+    "Billing & Meter Issue",
+    "Garbage Collection Delay",
+    "Drainage Blockage",
+    "Street Sweeping",
+    "Pension Not Credited",
+    "Eligibility & Verification",
+    "Application Status Inquiry"
+  ],
+  "cat_standards": {
+    "No Water Supply": 2,
+    "Pipe Leakage & Burst": 3,
+    "Contaminated Water": 2,
+    "Billing & Meter Issue": 7,
+    "Garbage Collection Delay": 2,
+    "Drainage Blockage": 4,
+    "Street Sweeping": 3,
+    "Pension Not Credited": 15,
+    "Eligibility & Verification": 10,
+    "Application Status Inquiry": 7
+  }
+}

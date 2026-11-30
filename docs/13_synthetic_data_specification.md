@@ -43,7 +43,7 @@ District names may reuse real Madhya Pradesh district names as labels, but ward-
 | reopen_count | integer | 0 or more |
 | citizen_feedback | integer or empty | 1 to 5 for some closed complaints |
 
-Ground-truth columns live in a **separate** file (`ground_truth.csv`) so the app never sees them: `complaint_ref`, `true_cluster_id`, `true_root_cause`, `true_category`, `is_planted_repeat`.
+Ground-truth columns live in a **separate** file (`ground_truth.csv`) so the app never sees them: `complaint_ref`, `true_cluster_id`, `true_root_cause`, `true_category`, `is_planted_repeat`, `fake_pii_types`. Companion files in `data/output/` include `ground_truth_meta.json` (seed, end date, E1 date `D`, and summary counts), `splits.csv`, and `reference_data.json`.
 
 ## 5. Planted patterns
 
