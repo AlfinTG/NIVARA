@@ -122,16 +122,18 @@ def test_no_p6_in_ground_truth(tmp_path: Path) -> None:
             assert gt["true_root_cause"] != "HANDOFF_LOOP"
 
 
-def test_reference_data_departments_match_seed(tmp_path: Path, monkeypatch) -> None:
-    monkeypatch.setenv("JWT_SECRET", "test-jwt-secret-key-minimum-32-chars")
-    monkeypatch.setenv("SALT_SECRET", "test-salt-secret-key-minimum-32-chars")
-    from scripts.seed import DEPARTMENTS as SEED_DEPARTMENTS
+def test_reference_data_departments_match_seed(tmp_path: Path) -> None:
+    from data.generator.reference import DEPARTMENTS as GEN_DEPARTMENTS
 
     generate_dataset(seed=42, n=100, out_dir=tmp_path)
     ref = json.loads((tmp_path / "reference_data.json").read_text(encoding="utf-8"))
     ref_depts = [d["name"] for d in ref["departments"]]
-    seed_depts = [d["name"] for d in SEED_DEPARTMENTS]
-    assert ref_depts == seed_depts
+    assert ref_depts == GEN_DEPARTMENTS
+
+    committed_ref = json.loads(
+        Path("data/output/reference_data.json").read_text(encoding="utf-8")
+    )
+    assert [d["name"] for d in committed_ref["departments"]] == GEN_DEPARTMENTS
 
 
 def test_validate_outputs_passes(tmp_path: Path) -> None:
