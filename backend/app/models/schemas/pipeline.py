@@ -37,6 +37,8 @@ class PipelineExecutionResponse(BaseModel):
     largest_block_size: int = Field(..., ge=0)
     cache_hits: int = Field(..., ge=0)
     cache_misses: int = Field(..., ge=0)
+    llm_clusters: int = Field(..., ge=0)
+    rules_clusters: int = Field(..., ge=0)
 
 
 class PipelineRunListResponse(BaseModel):

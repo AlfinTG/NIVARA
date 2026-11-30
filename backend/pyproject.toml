@@ -21,6 +21,9 @@ dependencies = [
 model = [
     "sentence-transformers",
 ]
+llm = [
+    "google-genai",
+]
 dev = [
     "httpx",
     "pytest",

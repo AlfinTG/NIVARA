@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     # External APIs & Toggles
     GEMINI_API_KEY: str | None = None
     LLM_ENABLED: bool = False
+    LLM_MODEL_NAME: str = "gemini-2.5-flash"
+    LLM_TIMEOUT_SECONDS: int = Field(default=20, ge=1, le=120)
+    LOW_CONFIDENCE_THRESHOLD: float = Field(default=0.5, ge=0.0, le=1.0)
+    INTERVENTION_WINDOW_WEEKS: int = Field(default=8, ge=1)
 
     # Embeddings & Clustering
     EMBEDDING_MODEL_NAME: str = "intfloat/multilingual-e5-small"

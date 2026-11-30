@@ -104,7 +104,7 @@ About 8 percent of complaints include fake identifying strings, for example inve
 ## 11. Seeding the app
 The seed script creates departments, categories, service standards, taxonomy, three demo users, and loads the CSV through the normal ingest path so redaction and validation run exactly as in production. Running `seed.py --run-pipeline` creates the precomputed embeddings and cluster results for the demo.
 
-The seed script also creates one intervention on the P1 cluster (moved to Phase 5, since it depends on clusters and signals): the INFRA_FAULT template, status `done`, created at D. Its `baseline_repeat_rate` and `post_repeat_rate` are computed by the interventions service from equal windows before and after D (default 8 weeks each, a config value) and are never hardcoded. The intervention is labeled synthetic.
+The seed script also creates one intervention on the P1 cluster (using `--demo-intervention`, reading `e1_date_d` and `p1_location` from `ground_truth_meta.json`, selecting the largest matching cluster in P1's department, category, and location; if `p1_location` is missing or no unique cluster matches, nothing is created): the INFRA_FAULT template, status `done`, created at D (`created_at = D`, `closed_at = D`). Its `baseline_repeat_rate` and `post_repeat_rate` are computed by the interventions service from equal windows before and after D (default 8 weeks each, a config value) and are never hardcoded. The intervention is labeled synthetic.
 
 ## 12. Ethics and labeling
 - Label data as synthetic in the UI, README, slides and the CSV filename (for example `nivara_synthetic_v1.csv`).

@@ -36,6 +36,8 @@ def trigger_pipeline_run(
         largest_block_size=summary.largest_block_size,
         cache_hits=summary.cache_hits,
         cache_misses=summary.cache_misses,
+        llm_clusters=summary.llm_clusters,
+        rules_clusters=summary.rules_clusters,
     )
 
 

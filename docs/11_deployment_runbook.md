@@ -29,6 +29,10 @@ Hosting plans, free-tier limits and CLI commands change often. Check each provid
 | JWT_EXPIRE_MINUTES | Token lifetime | Short, for example 60 |
 | GEMINI_API_KEY | LLM access | Optional; fallback if absent |
 | LLM_ENABLED | Switch for the model | true or false |
+| LLM_MODEL_NAME | Gemini model ID | Default `gemini-2.5-flash` |
+| LLM_TIMEOUT_SECONDS | Timeout per LLM request | Default 20 |
+| LOW_CONFIDENCE_THRESHOLD | Threshold below which root cause is flagged weak | Default 0.5 |
+| INTERVENTION_WINDOW_WEEKS | Equal window before/after intervention date D | Default 8 |
 | ALLOWED_ORIGINS | CORS | The frontend URL only |
 | MAX_UPLOAD_MB, MAX_ROWS, MAX_TEXT_LENGTH | Upload and text length limits | Set conservatively (default max text 5000) |
 | REPEAT_WINDOW_DAYS | Recurrence window | Default 30 |

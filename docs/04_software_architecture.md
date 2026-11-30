@@ -57,7 +57,7 @@ Check current versions and APIs in official documentation before pinning.
 - Pydantic request and response models for every route.
 - Pagination (`limit`, `offset`) on lists, with a hard maximum.
 - Consistent error body: `code`, `message`, `details`.
-- Status codes: 400 validation, 401, 403, 404, 413, 429, 500.
+- Status codes: 400 validation, 401, 403, 404, 409, 413, 429, 500.
 - No stack traces in responses.
 - Full route list is in section 11 and mirrored by OpenAPI.
 
@@ -77,7 +77,7 @@ Check current versions and APIs in official documentation before pinning.
 - `docker-compose.yml`, `.env.example`, `README.md`, `AGENTS.md`
 
 ## 7. Configuration
-All settings come from environment variables through one typed config object: database URL, JWT secret and expiry, Gemini key, allowed origins, upload limits, repeat window, location dominance threshold, embedding model name and cache directory, cluster distance threshold, random seed, thresholds. No secrets in the repo. `.env.example` lists names only.
+All settings come from environment variables through one typed config object: database URL, JWT secret and expiry, Gemini key, LLM model name and timeout, low-confidence threshold, intervention window weeks, allowed origins, upload limits, repeat window, location dominance threshold, embedding model name and cache directory, cluster distance threshold, random seed, thresholds. No secrets in the repo. `.env.example` lists names only.
 
 ## 8. Error handling and logging
 - Central exception handlers map errors to the standard body.

@@ -1,0 +1,87 @@
+{
+  "method": "tfidf",
+  "seed": 42,
+  "library_versions": {
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "google-genai": "not-installed"
+  },
+  "caveat": "Evaluated on synthetic data (rules path only; LLM disabled/no key). HANDOFF_LOOP (P6) excluded.",
+  "evaluated_clusters": 226,
+  "overall_agreement": 0.7345,
+  "avg_majority_planted_share": 1.0,
+  "source_mix": {
+    "rules": 226,
+    "llm": 0
+  },
+  "rules_percentage": 100.0,
+  "agreement_by_cause": {
+    "FIELD_VERIFICATION_GAP": {
+      "correct": 2,
+      "total": 24,
+      "agreement": 0.0833
+    },
+    "INFRA_FAULT": {
+      "correct": 27,
+      "total": 47,
+      "agreement": 0.5745
+    },
+    "OTHER_UNCLEAR": {
+      "correct": 52,
+      "total": 59,
+      "agreement": 0.8814
+    },
+    "POOR_COMMUNICATION": {
+      "correct": 17,
+      "total": 24,
+      "agreement": 0.7083
+    },
+    "PROCESS_DELAY": {
+      "correct": 24,
+      "total": 24,
+      "agreement": 1.0
+    },
+    "RULE_CONFUSION": {
+      "correct": 24,
+      "total": 24,
+      "agreement": 1.0
+    },
+    "STAFF_SHORTAGE": {
+      "correct": 20,
+      "total": 24,
+      "agreement": 0.8333
+    }
+  },
+  "confusion": {
+    "FIELD_VERIFICATION_GAP": {
+      "INFRA_FAULT": 17,
+      "RULE_CONFUSION": 1,
+      "STAFF_SHORTAGE": 4,
+      "FIELD_VERIFICATION_GAP": 2
+    },
+    "INFRA_FAULT": {
+      "INFRA_FAULT": 27,
+      "OTHER_UNCLEAR": 19,
+      "STAFF_SHORTAGE": 1
+    },
+    "OTHER_UNCLEAR": {
+      "OTHER_UNCLEAR": 52,
+      "MATERIAL_SUPPLY_GAP": 7
+    },
+    "POOR_COMMUNICATION": {
+      "POOR_COMMUNICATION": 17,
+      "OTHER_UNCLEAR": 7
+    },
+    "PROCESS_DELAY": {
+      "PROCESS_DELAY": 24
+    },
+    "RULE_CONFUSION": {
+      "RULE_CONFUSION": 24
+    },
+    "STAFF_SHORTAGE": {
+      "STAFF_SHORTAGE": 20,
+      "RULE_CONFUSION": 1,
+      "OTHER_UNCLEAR": 3
+    }
+  }
+}
