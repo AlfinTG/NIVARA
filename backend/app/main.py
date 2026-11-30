@@ -6,6 +6,7 @@ from app.api.v1.alerts import router as alerts_router
 from app.api.v1.audit import router as audit_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.clusters import router as clusters_router
+from app.api.v1.geo import router as geo_router
 from app.api.v1.ingest import router as ingest_router
 from app.api.v1.interventions import router as interventions_router
 from app.api.v1.metrics import router as metrics_router
@@ -56,6 +57,7 @@ def create_app() -> FastAPI:
     app.include_router(interventions_router, prefix="/api/v1")
     app.include_router(alerts_router, prefix="/api/v1")
     app.include_router(metrics_router, prefix="/api/v1")
+    app.include_router(geo_router, prefix="/api/v1")
     app.include_router(audit_router, prefix="/api/v1")
 
     return app

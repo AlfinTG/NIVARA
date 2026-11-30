@@ -46,8 +46,11 @@ Time limit and team size are not confirmed. Phases are ordered by value. If time
 - Intervention creation from templates, status flow, board, before and after repeat rate (live-created interventions remain baseline-only because synthetic data ends in the past; only seeded E1 shows post-window rates).
 - **Done when:** the full demo path works end to end on seed data.
 
-## Phase 8: Extras
-- Alerts, ward/block map with table, Metrics page, Audit log page.
+## Phase 8: Extras (Implemented: Tasks 8.1–8.4)
+- **8.1 Audit log:** `GET /api/v1/audit` (admin only, read-only, allow-list scrubbed `output_snapshot`) and `AuditLogPage.tsx`.
+- **8.2 Alerts:** `GET /api/v1/alerts`, `POST /api/v1/alerts/{id}/acknowledge` (idempotent, audit-logged, officer district-scoped), `AlertsPage.tsx`, and `AlertsSidePanel.tsx` on Overview. Known limitation: `users` has no `department` field, so supervisors see all alerts.
+- **8.3 Metrics:** `GET /api/v1/metrics` (five measures with formulas, window, counts, `synthetic: true`; classification agreement read from `docs/evidence/rootcause_eval_tfidf.json` or `"not yet measured"` when missing) and `MetricsPage.tsx`.
+- **8.4 Map:** `GET /api/v1/geo/repeat-intensity` (role-scoped, includes low-count areas) and `MapPage.tsx` (shaded grid + identical data table; no Leaflet because ward codes are fictional and no coordinates exist).
 - Optional: cross-department pass for HANDOFF_LOOP and generator pattern P6, only if time remains.
 - **Done when:** each has tests and the table alternatives exist.
 

@@ -265,3 +265,22 @@ export interface MetricsResponse {
   metrics: MetricItem[];
   synthetic: boolean;
 }
+
+// ---------------------------------------------------------------------------
+// Geo / Map
+// ---------------------------------------------------------------------------
+
+export interface GeoCell {
+  district: string;
+  block: string | null;
+  ward: string | null;
+  complaint_count: number;
+  repeat_count: number;
+  repeat_rate: number | null;
+}
+
+export interface GeoRepeatIntensityResponse {
+  cells: GeoCell[];
+  total_cells: number;
+  synthetic: boolean;
+}

@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -31,6 +31,14 @@ vi.mock('../api/interventions', () => ({
 
 vi.mock('../api/audit', () => ({
   listAuditLogs: vi.fn(),
+}));
+
+vi.mock('../api/metrics', () => ({
+  getMetrics: vi.fn(),
+}));
+
+vi.mock('../api/geo', () => ({
+  getRepeatIntensity: vi.fn(),
 }));
 
 import * as authApi from '../api/auth';
@@ -170,7 +178,7 @@ describe('AuditLogPage', () => {
 
     renderAt('/audit');
     await screen.findByRole('heading', { level: 1, name: 'Audit log' });
-    expect(screen.getByText('Loading audit log…')).toBeInTheDocument();
+    expect(await screen.findByText('Loading audit log…')).toBeInTheDocument();
   });
 
   it('shows error state', async () => {
@@ -217,9 +225,7 @@ describe('AuditLogPage', () => {
     expect(screen.getByText('review.submit')).toBeInTheDocument();
     expect(screen.getByText('cluster')).toBeInTheDocument();
 
-    await waitFor(async () => {
-      expect(await axe(container)).toHaveNoViolations();
-    });
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it('renders labeled filter inputs', async () => {

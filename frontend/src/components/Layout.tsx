@@ -7,6 +7,7 @@ function getPageTitle(pathname: string): string {
   if (pathname.startsWith('/audit')) return 'Audit log - Nivara';
   if (pathname.startsWith('/alerts')) return 'Alerts - Nivara';
   if (pathname.startsWith('/metrics')) return 'Metrics - Nivara';
+  if (pathname.startsWith('/map')) return 'Map - Nivara';
   if (pathname.startsWith('/interventions')) return 'Interventions - Nivara';
   if (pathname.startsWith('/clusters/')) return 'Cluster detail - Nivara';
   if (pathname.startsWith('/clusters')) return 'Clusters - Nivara';
@@ -34,6 +35,7 @@ export function Layout() {
   const isAlerts = location.pathname.startsWith('/alerts');
   const isAuditLog = location.pathname.startsWith('/audit');
   const isMetrics = location.pathname.startsWith('/metrics');
+  const isMap = location.pathname.startsWith('/map');
 
   return (
     <div>
@@ -83,6 +85,11 @@ export function Layout() {
             <li>
               <Link to="/metrics" aria-current={isMetrics ? 'page' : undefined}>
                 Metrics
+              </Link>
+            </li>
+            <li>
+              <Link to="/map" aria-current={isMap ? 'page' : undefined}>
+                Map
               </Link>
             </li>
             {user?.role === 'admin' && (

@@ -42,6 +42,10 @@ vi.mock('../api/metrics', () => ({
   getMetrics: vi.fn(),
 }));
 
+vi.mock('../api/geo', () => ({
+  getRepeatIntensity: vi.fn(),
+}));
+
 import * as authApi from '../api/auth';
 import * as alertsApi from '../api/alerts';
 import * as clustersApi from '../api/clusters';
@@ -149,7 +153,7 @@ describe('AlertsPage', () => {
 
     renderAt('/alerts');
     await screen.findByRole('heading', { level: 1, name: 'Alerts' });
-    expect(screen.getByText('Loading alerts…')).toBeInTheDocument();
+    expect(await screen.findByText('Loading alerts…')).toBeInTheDocument();
   });
 
   it('shows error state', async () => {

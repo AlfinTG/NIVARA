@@ -19,7 +19,21 @@ vi.mock('../api/clusters', () => ({
   submitClusterReview: vi.fn(),
 }));
 
+vi.mock('../api/alerts', () => ({
+  listAlerts: vi.fn(),
+  acknowledgeAlert: vi.fn(),
+}));
+
+vi.mock('../api/metrics', () => ({
+  getMetrics: vi.fn(),
+}));
+
+vi.mock('../api/geo', () => ({
+  getRepeatIntensity: vi.fn(),
+}));
+
 import * as authApi from '../api/auth';
+import * as alertsApi from '../api/alerts';
 import * as clustersApi from '../api/clusters';
 
 const mockOfficer: CurrentUser = {
@@ -118,6 +132,13 @@ describe('Phase 6 Core UI', () => {
   beforeEach(() => {
     sessionStorage.clear();
     vi.clearAllMocks();
+    // Default: alerts returns empty list so AlertsSidePanel doesn't crash
+    vi.mocked(alertsApi.listAlerts).mockResolvedValue({
+      items: [],
+      total: 0,
+      limit: 50,
+      offset: 0,
+    });
   });
 
   it('redirects unauthenticated users to Sign in and shows generic error + pending state', async () => {

@@ -41,6 +41,10 @@ vi.mock('../api/metrics', () => ({
   getMetrics: vi.fn(),
 }));
 
+vi.mock('../api/geo', () => ({
+  getRepeatIntensity: vi.fn(),
+}));
+
 import * as authApi from '../api/auth';
 import * as clustersApi from '../api/clusters';
 import * as metricsApi from '../api/metrics';

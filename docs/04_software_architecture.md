@@ -116,7 +116,7 @@ Prefix `/api/v1`. Officer rows are scoped by district, supervisor rows by depart
 | PATCH `/interventions/{id}/status` | officer, supervisor | Valid transitions only |
 | GET `/alerts` | officer, supervisor, admin | List |
 | POST `/alerts/{id}/acknowledge` | officer, supervisor | Mark seen |
-| GET `/geo/areas` | officer, supervisor, admin | Repeat rate per area, tile map and table |
+| GET `/geo/repeat-intensity` | officer, supervisor, admin | Repeat rate and count per area, grid and table |
 | GET `/metrics` | officer, supervisor, admin | Five measures |
 | GET `/audit` | admin | Read-only |
 
@@ -132,4 +132,6 @@ the cluster across districts, while complaint text and timeline points from
 other districts stay hidden.
 - `GET /clusters/{id}/suggested-actions` returns the effective root-cause code (`edited_code` if latest review is `edited`, `OTHER_UNCLEAR` if `rejected`, else AI hypothesis), `cause_origin`, and static templates (403 for admin, 404 out of scope).
 - `PATCH /interventions/{id}/status` enforces conditional status transitions (`UPDATE ... WHERE status = <expected>`), returning 400 `INVALID_TRANSITION`, 403 for disallowed roles, 404 out of scope, and 409 `STATUS_CHANGED` on concurrent modification. `POST /pipeline/run` continues to return 409 when protected clusters exist.
+- **Map deviation (Phase 8.4):** No Leaflet or external map library is used because ward codes are fictional and no real geographic coordinates exist (docs 06, 08, 13). `GET /geo/repeat-intensity` returns `(district, block, ward)` complaint counts and repeat rates, rendered as a shaded grid and identical data table.
+- **Supervisor scope limitation (Phase 8):** The `users` table has no `department` field (only `department_scope`, unused by alert/metrics/geo queries), so supervisors currently see all districts and departments on `/alerts`, `/metrics`, and `/geo/repeat-intensity`.
 

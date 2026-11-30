@@ -52,7 +52,7 @@ Filters for department, district, root cause and status (language filter omitted
 Columns: Proposed, Accepted, In progress, Done, with a Dropped list shown below the columns. Each card shows action, owner role, due date, and for completed ones the before and after repeat rates with window counts (or a pending-data note when the follow-up window is not covered by the data) and a plain note that this shows association, not proof. Status moves use role-filtered action buttons (no drag-and-drop).
 
 ### 4.7 Map
-A schematic tile map: one square per ward, grouped by block, shaded by repeat rate, with a legend and a text rate inside each tile. A data table beside it is the complete view. Selecting a tile or row filters the cluster list. Ward codes are fictional, so there is no geographic basemap.
+A schematic shaded grid grouped by district and block: one cell per area, shaded by repeat rate, with a legend and the complaint count inside each cell (never color alone). An identical data table is rendered alongside/below it. Selecting a cell or area filters the cluster list via URL query (`?area=...`). **Deviation:** No Leaflet or geographic basemap is used because ward codes are fictional and no real coordinates exist (docs 06, 08, 13).
 
 ### 4.8 Alerts
 List with severity, cluster link, time raised, and Acknowledge.
