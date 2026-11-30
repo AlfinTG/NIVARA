@@ -1,13 +1,15 @@
 # ruff: noqa: E402
-"""Database seed script for Nivara reference data.
+"""Database seed script for Nivara reference data and optional sample ingest.
 
 Seeds:
 - 9 root-cause taxonomy entries with bilingual labels and descriptions
-- 3 core government departments
+- Departments, categories, and service standards from data/output/reference_data.json
 - 3 demo users (officer, supervisor, admin) with passwords hashed from DEMO_USER_PASSWORD
+- Optional (--load-sample): loads data/output/nivara_synthetic_v1.csv through the ingest service
 """
 
 import argparse
+import json
 import sys
 import uuid
 from pathlib import Path
@@ -23,8 +25,12 @@ from sqlalchemy.orm import sessionmaker
 from app.core.config import get_settings
 from app.core.security import hash_password
 from app.models.enums import RootCauseCode, UserRole
-from app.models.orm.reference import Department, RootCause
+from app.models.orm.complaints import Complaint
+from app.models.orm.ops import AuditLog
+from app.models.orm.reference import Category, Department, RootCause, ServiceStandard
 from app.models.orm.users import User
+from app.models.schemas.ingest import IngestReport
+from app.services.ingest import ingest_csv_bytes
 
 ROOT_CAUSES = [
     {
@@ -74,20 +80,20 @@ ROOT_CAUSES = [
     },
 ]
 
-DEPARTMENTS = [
-    {"name": "Water Supply"},
-    {"name": "Sanitation and Solid Waste"},
-    {"name": "Social Welfare pensions"},
-]
+_DATA_OUTPUT_DIR = backend_dir.parent / "data" / "output"
+_REFERENCE_DATA_PATH = _DATA_OUTPUT_DIR / "reference_data.json"
+_SAMPLE_CSV_PATH = _DATA_OUTPUT_DIR / "nivara_synthetic_v1.csv"
 
 
-def seed_data(reset: bool = False) -> None:
+def seed_data(reset: bool = False, load_sample: bool = False) -> IngestReport | None:
     get_settings.cache_clear()
     settings = get_settings()
     if not settings.DEMO_USER_PASSWORD:
         raise ValueError(
             "DEMO_USER_PASSWORD environment variable must be set to run the seed script."
         )
+
+    ref_data = json.loads(_REFERENCE_DATA_PATH.read_text(encoding="utf-8"))
 
     connect_args = {}
     if settings.DATABASE_URL.startswith("sqlite"):
@@ -97,8 +103,13 @@ def seed_data(reset: bool = False) -> None:
 
     hashed_pw = hash_password(settings.DEMO_USER_PASSWORD)
     db = session_factory()
+    report: IngestReport | None = None
     try:
         if reset:
+            db.query(Complaint).delete()
+            db.query(AuditLog).delete()
+            db.query(ServiceStandard).delete()
+            db.query(Category).delete()
             db.query(User).delete()
             db.query(Department).delete()
             db.query(RootCause).delete()
@@ -118,18 +129,44 @@ def seed_data(reset: bool = False) -> None:
 
         # 2. Departments (idempotent)
         dept_map: dict[str, uuid.UUID] = {}
-        for dept in DEPARTMENTS:
-            existing_dept = db.query(Department).filter(Department.name == dept["name"]).first()
+        for dept in ref_data["departments"]:
+            dept_name = dept["name"]
+            existing_dept = db.query(Department).filter(Department.name == dept_name).first()
             if not existing_dept:
-                new_dept = Department(name=dept["name"])
+                new_dept = Department(name=dept_name)
                 db.add(new_dept)
                 db.flush()
-                dept_map[dept["name"]] = new_dept.id
+                dept_map[dept_name] = new_dept.id
             else:
-                dept_map[dept["name"]] = existing_dept.id
+                dept_map[dept_name] = existing_dept.id
 
-        # 3. Demo Users (idempotent)
-        # Placeholder district_scope is "Bhopal" (to be aligned with generator in Phase 2)
+        # 3. Categories and service standards (idempotent)
+        for cat in ref_data["categories"]:
+            dept_id = dept_map[cat["department"]]
+            existing_cat = (
+                db.query(Category)
+                .filter(Category.department_id == dept_id, Category.name == cat["name"])
+                .first()
+            )
+            if not existing_cat:
+                existing_cat = Category(department_id=dept_id, name=cat["name"])
+                db.add(existing_cat)
+                db.flush()
+
+            existing_std = (
+                db.query(ServiceStandard)
+                .filter(ServiceStandard.category_id == existing_cat.id)
+                .first()
+            )
+            if not existing_std:
+                db.add(
+                    ServiceStandard(
+                        category_id=existing_cat.id,
+                        standard_days=int(cat["standard_days"]),
+                    )
+                )
+
+        # 4. Demo Users (idempotent)
         demo_users = [
             {
                 "email": "officer@nivara.gov.in",
@@ -166,12 +203,27 @@ def seed_data(reset: bool = False) -> None:
                 )
 
         db.commit()
+
+        if load_sample:
+            csv_bytes = _SAMPLE_CSV_PATH.read_bytes()
+            report = ingest_csv_bytes(db=db, file_bytes=csv_bytes, actor_id=None)
+            print(
+                f"Sample ingest complete: accepted={report.accepted}, "
+                f"rejected={report.rejected}, duplicates={report.duplicates}"
+            )
     finally:
         db.close()
+
+    return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Seed Nivara reference data")
     parser.add_argument("--reset", action="store_true", help="Reset existing reference data")
+    parser.add_argument(
+        "--load-sample",
+        action="store_true",
+        help="Load synthetic sample CSV through the ingest service",
+    )
     args = parser.parse_args()
-    seed_data(reset=args.reset)
+    seed_data(reset=args.reset, load_sample=args.load_sample)

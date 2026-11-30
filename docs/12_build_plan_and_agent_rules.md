@@ -34,7 +34,7 @@ Time limit and team size are not confirmed. Phases are ordered by value. If time
 - **Done when:** planted groups are recovered (report the real ARI and purity).
 
 ## Phase 5: Signals and root cause
-- Repeat, reopen, fast-close-return, trend rules; LLM adapter with rule-based version; validation and fallback; audit writes.
+- Repeat, reopen, fast-close-return, trend rules; LLM adapter with rule-based version; validation and fallback; audit writes; creates the E1 intervention in the seed.
 - **Done when:** signal fixtures match hand calculations; invalid model output falls back; pipeline runs with the LLM off.
 
 ## Phase 6: Core UI

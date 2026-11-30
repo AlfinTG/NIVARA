@@ -12,6 +12,7 @@ dependencies = [
     "pydantic-settings",
     "PyJWT",
     "bcrypt",
+    "python-multipart>=0.0.34",
 ]
 
 [project.optional-dependencies]

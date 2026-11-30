@@ -30,7 +30,7 @@ Hosting plans, free-tier limits and CLI commands change often. Check each provid
 | GEMINI_API_KEY | LLM access | Optional; fallback if absent |
 | LLM_ENABLED | Switch for the model | true or false |
 | ALLOWED_ORIGINS | CORS | The frontend URL only |
-| MAX_UPLOAD_MB, MAX_ROWS | Upload limits | Set conservatively |
+| MAX_UPLOAD_MB, MAX_ROWS, MAX_TEXT_LENGTH | Upload and text length limits | Set conservatively (default max text 5000) |
 | REPEAT_WINDOW_DAYS | Recurrence window | Default 30 |
 | LOCATION_DOMINANCE_THRESHOLD | Share of complaints needed to locate a cluster at ward or block | Default 0.6 |
 | SALT_SECRET | Hashing source references | Long random value |

@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     ALLOWED_ORIGINS: str = "http://localhost:5173"
     MAX_UPLOAD_MB: int = 10
     MAX_ROWS: int = 10000
+    MAX_TEXT_LENGTH: int = 5000
     REPEAT_WINDOW_DAYS: int = 30
     LOCATION_DOMINANCE_THRESHOLD: float = 0.6
     VITE_API_BASE_URL: str = "http://localhost:8000"
