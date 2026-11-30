@@ -245,3 +245,23 @@ export interface AcknowledgeResponse {
   acknowledged: boolean;
   already_acknowledged: boolean;
 }
+
+// ---------------------------------------------------------------------------
+// Metrics
+// ---------------------------------------------------------------------------
+
+export interface MetricItem {
+  name: string;
+  formula: string;
+  data_window: string;
+  value: number | string | null;
+  numerator: number | null;
+  denominator: number | null;
+  note: string | null;
+  synthetic: boolean;
+}
+
+export interface MetricsResponse {
+  metrics: MetricItem[];
+  synthetic: boolean;
+}

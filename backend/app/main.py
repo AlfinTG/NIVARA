@@ -8,6 +8,7 @@ from app.api.v1.auth import router as auth_router
 from app.api.v1.clusters import router as clusters_router
 from app.api.v1.ingest import router as ingest_router
 from app.api.v1.interventions import router as interventions_router
+from app.api.v1.metrics import router as metrics_router
 from app.api.v1.pipeline import router as pipeline_router
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
@@ -54,6 +55,7 @@ def create_app() -> FastAPI:
     app.include_router(clusters_router, prefix="/api/v1")
     app.include_router(interventions_router, prefix="/api/v1")
     app.include_router(alerts_router, prefix="/api/v1")
+    app.include_router(metrics_router, prefix="/api/v1")
     app.include_router(audit_router, prefix="/api/v1")
 
     return app

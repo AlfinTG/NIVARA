@@ -38,6 +38,10 @@ vi.mock('../api/alerts', () => ({
   acknowledgeAlert: vi.fn(),
 }));
 
+vi.mock('../api/metrics', () => ({
+  getMetrics: vi.fn(),
+}));
+
 import * as authApi from '../api/auth';
 import * as alertsApi from '../api/alerts';
 import * as clustersApi from '../api/clusters';

@@ -7,6 +7,7 @@ import { AuditLogPage } from './pages/AuditLogPage';
 import { ClusterDetailPage } from './pages/ClusterDetailPage';
 import { ClustersListPage } from './pages/ClustersListPage';
 import { InterventionsPage } from './pages/InterventionsPage';
+import { MetricsPage } from './pages/MetricsPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { SignInPage } from './pages/SignInPage';
 import './styles/tokens.css';
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="/clusters/:id" element={<ClusterDetailPage />} />
           <Route path="/interventions" element={<InterventionsPage />} />
           <Route path="/alerts" element={<AlertsPage />} />
+          <Route path="/metrics" element={<MetricsPage />} />
           <Route
             path="/audit"
             element={
