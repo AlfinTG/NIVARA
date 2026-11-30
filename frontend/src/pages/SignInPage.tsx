@@ -5,24 +5,24 @@ import { useAuth } from '../auth/AuthContext';
 import { SyntheticBanner } from '../components/SyntheticBanner';
 
 interface DemoAccount {
-  role: 'officer' | 'supervisor' | 'admin';
+  label: 'Officer' | 'Supervisor' | 'Admin';
   email: string;
   scopeSummary: string;
 }
 
 const DEMO_ACCOUNTS: DemoAccount[] = [
   {
-    role: 'officer',
+    label: 'Officer',
     email: 'officer@nivara.gov.in',
     scopeSummary: 'Own district data — sees what to fix first in their district, reviews suggestions, creates actions.',
   },
   {
-    role: 'supervisor',
+    label: 'Supervisor',
     email: 'supervisor@nivara.gov.in',
     scopeSummary: 'Own department, all districts — cross-district view, runs the pipeline, approves interventions.',
   },
   {
-    role: 'admin',
+    label: 'Admin',
     email: 'admin@nivara.gov.in',
     scopeSummary: 'All data, read-focused — manages users and inspects the audit log without editing cases.',
   },
@@ -51,14 +51,13 @@ export function SignInPage() {
     return <Navigate to="/overview" replace />;
   }
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function signInWithCredentials(signInEmail: string, signInPassword: string) {
     if (pending) return;
 
     setPending(true);
     setError(null);
     try {
-      await signIn(email.trim(), password);
+      await signIn(signInEmail.trim(), signInPassword);
       navigate('/overview', { replace: true });
     } catch (err) {
       if (err instanceof ApiError && err.status === 429) {
@@ -71,10 +70,14 @@ export function SignInPage() {
     }
   }
 
-  function handleFillAccount(account: DemoAccount) {
-    setEmail(account.email);
-    setPassword(demoPassword);
-    setError(null);
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    await signInWithCredentials(email, password);
+  }
+
+  async function handleDemoSignIn(account: DemoAccount) {
+    if (!demoPassword) return;
+    await signInWithCredentials(account.email, demoPassword);
   }
 
   return (
@@ -157,16 +160,17 @@ export function SignInPage() {
             <section
               className="demo-accounts-panel"
               aria-labelledby="demo-accounts-heading"
+              aria-busy={pending}
             >
               <h2 id="demo-accounts-heading" style={{ marginTop: 0, color: 'var(--color-primary)' }}>
-                Demo accounts
+                Synthetic demo accounts
               </h2>
               <p className="summary-def" style={{ marginBottom: '0.75rem' }}>
-                Demo accounts for reviewers. All data is synthetic.
+                These demo accounts use synthetic data only.
               </p>
-              {demoPassword && (
+              {!demoPassword && (
                 <p className="notice-box" style={{ marginBottom: '0.75rem', fontSize: '0.875rem' }}>
-                  <strong>Shared demo password:</strong> <code>{demoPassword}</code>
+                  Demo account sign-in is unavailable because the demo password is not configured.
                 </p>
               )}
               <ul className="demo-accounts-list">
@@ -181,9 +185,7 @@ export function SignInPage() {
                         flexWrap: 'wrap',
                       }}
                     >
-                      <span className="badge badge-primary" style={{ textTransform: 'capitalize' }}>
-                        {account.role}
-                      </span>
+                      <h3 style={{ margin: 0 }}>{account.label}</h3>
                       <code style={{ fontSize: '0.875rem' }}>{account.email}</code>
                     </div>
                     <p className="summary-def">{account.scopeSummary}</p>
@@ -191,9 +193,10 @@ export function SignInPage() {
                       <button
                         type="button"
                         className="btn"
-                        onClick={() => handleFillAccount(account)}
+                        onClick={() => void handleDemoSignIn(account)}
+                        disabled={pending || !demoPassword}
                       >
-                        Fill sign-in form ({account.role})
+                        Sign in as {account.label}
                       </button>
                     </div>
                   </li>

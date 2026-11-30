@@ -15,13 +15,13 @@ Nivara is an advisory analytics layer for public grievance redressal. It detects
 
 ### Demo Accounts (Synthetic Data Only)
 
-| Role | Email | Password | Scope |
-|---|---|---|---|
-| District Officer | `officer@nivara.gov.in` | `XsM0HmfY6VOS3JX7` | Own district (`Bhopal`) |
-| Department Supervisor | `supervisor@nivara.gov.in` | `XsM0HmfY6VOS3JX7` | Own department (`Water Supply`), all districts |
-| Admin / Auditor | `admin@nivara.gov.in` | `XsM0HmfY6VOS3JX7` | All data, read-focused + audit log |
+| Role | Email | Scope |
+|---|---|---|
+| District Officer | `officer@nivara.gov.in` | Own district (`Bhopal`) |
+| Department Supervisor | `supervisor@nivara.gov.in` | Own department (`Water Supply`), all districts |
+| Admin / Auditor | `admin@nivara.gov.in` | All data, read-focused + audit log |
 
-*(Rotate `DEMO_USER_PASSWORD` after judging/evaluation.)*
+Set the demo password through `VITE_DEMO_PASSWORD` in the frontend deployment. Do not put it in source control.
 
 ---
 

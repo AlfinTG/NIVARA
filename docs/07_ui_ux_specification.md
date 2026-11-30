@@ -25,7 +25,7 @@ A left navigation with a skip-to-content link; the current page is marked with `
 ## 4. Screens
 
 ### 4.1 Sign in
-Email and password, clear error text, no hint about which field was wrong beyond a generic message. When `VITE_SHOW_DEMO_ACCOUNTS=true`, a labeled "Demo accounts" panel appears on the right side (stacked below on narrow screens) listing the seeded synthetic reviewer accounts (`officer`, `supervisor`, `admin`) with their scope descriptions, the optional `VITE_DEMO_PASSWORD` (if set), and a "Fill sign-in form" button per role that populates the inputs without auto-submitting.
+Email and password, clear error text, no hint about which field was wrong beyond a generic message. When `VITE_SHOW_DEMO_ACCOUNTS=true`, a labeled synthetic demo accounts panel appears on the right side (stacked below on narrow screens) with scope descriptions and one-click sign-in for the seeded officer, supervisor, and admin accounts; it uses `VITE_DEMO_PASSWORD` without displaying it.
 
 ### 4.2 Overview: the fix-first queue
 - Top row: summary figures (in Phase 6: two tiles — **Clusters to review** and **Clusters in scope**; remaining tiles and alerts side panel arrive in Phase 8), each with a one-line definition.
