@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "model": "TfidfVectorizer(ngram_range=(1,2), max_features=20000) + LogisticRegression",
+  "train_count": 5601,
+  "test_count": 2399,
+  "macro_f1": 0.953,
+  "weighted_f1": 0.9558,
+  "per_category_f1": {
+    "Application Status Inquiry": 0.9613,
+    "Billing & Meter Issue": 0.9153,
+    "Contaminated Water": 0.9453,
+    "Drainage Blockage": 0.9526,
+    "Eligibility & Verification": 0.9733,
+    "Garbage Collection Delay": 0.9682,
+    "No Water Supply": 0.9408,
+    "Pension Not Credited": 0.9726,
+    "Pipe Leakage & Burst": 0.9504,
+    "Street Sweeping": 0.9505
+  }
+}

@@ -4,4 +4,20 @@ An advisory analytics layer that detects recurring citizen grievance patterns, p
 
 Demo data is synthetic.
 
-Setup instructions coming in a later phase.
+## Running Tests
+
+- **Backend tests** (run from `backend/`):
+  ```powershell
+  cd backend
+  .venv\Scripts\python.exe -m pytest -q
+  ```
+- **Data generator tests** (run from repo root with `PYTHONPATH=data`):
+  ```powershell
+  $env:PYTHONPATH = "data"
+  backend\.venv\Scripts\python.exe -m pytest data/tests -q
+  ```
+- **Frontend tests** (run from `frontend/`):
+  ```powershell
+  cd frontend
+  npm test
+  ```
