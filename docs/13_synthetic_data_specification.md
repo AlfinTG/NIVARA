@@ -102,7 +102,7 @@ About 8 percent of complaints include fake identifying strings, for example inve
 - Ground truth contains no P6 rows.
 
 ## 11. Seeding the app
-The seed script creates departments, categories, service standards, taxonomy, three demo users, and loads the CSV through the normal ingest path so redaction and validation run exactly as in production. Precomputed embeddings and cluster results are added in Phase 4.
+The seed script creates departments, categories, service standards, taxonomy, three demo users, and loads the CSV through the normal ingest path so redaction and validation run exactly as in production. Running `seed.py --run-pipeline` creates the precomputed embeddings and cluster results for the demo.
 
 The seed script also creates one intervention on the P1 cluster (moved to Phase 5, since it depends on clusters and signals): the INFRA_FAULT template, status `done`, created at D. Its `baseline_repeat_rate` and `post_repeat_rate` are computed by the interventions service from equal windows before and after D (default 8 weeks each, a config value) and are never hardcoded. The intervention is labeled synthetic.
 

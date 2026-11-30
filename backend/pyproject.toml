@@ -13,9 +13,14 @@ dependencies = [
     "PyJWT",
     "bcrypt",
     "python-multipart>=0.0.34",
+    "numpy>=2.4.6",
+    "scikit-learn>=1.9.1",
 ]
 
 [project.optional-dependencies]
+model = [
+    "sentence-transformers",
+]
 dev = [
     "httpx",
     "pytest",

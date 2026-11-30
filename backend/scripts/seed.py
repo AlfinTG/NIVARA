@@ -11,6 +11,7 @@ Seeds:
 import argparse
 import json
 import sys
+import time
 import uuid
 from pathlib import Path
 
@@ -25,12 +26,14 @@ from sqlalchemy.orm import sessionmaker
 from app.core.config import get_settings
 from app.core.security import hash_password
 from app.models.enums import RootCauseCode, UserRole
+from app.models.orm.clusters import Cluster
 from app.models.orm.complaints import Complaint
-from app.models.orm.ops import AuditLog
+from app.models.orm.ops import AuditLog, PipelineRun
 from app.models.orm.reference import Category, Department, RootCause, ServiceStandard
 from app.models.orm.users import User
 from app.models.schemas.ingest import IngestReport
 from app.services.ingest import ingest_csv_bytes
+from app.services.pipeline import run_pipeline
 
 ROOT_CAUSES = [
     {
@@ -85,7 +88,11 @@ _REFERENCE_DATA_PATH = _DATA_OUTPUT_DIR / "reference_data.json"
 _SAMPLE_CSV_PATH = _DATA_OUTPUT_DIR / "nivara_synthetic_v1.csv"
 
 
-def seed_data(reset: bool = False, load_sample: bool = False) -> IngestReport | None:
+def seed_data(
+    reset: bool = False,
+    load_sample: bool = False,
+    run_pipeline_flag: bool = False,
+) -> IngestReport | None:
     get_settings.cache_clear()
     settings = get_settings()
     if not settings.DEMO_USER_PASSWORD:
@@ -107,6 +114,8 @@ def seed_data(reset: bool = False, load_sample: bool = False) -> IngestReport | 
     try:
         if reset:
             db.query(Complaint).delete()
+            db.query(Cluster).delete()
+            db.query(PipelineRun).delete()
             db.query(AuditLog).delete()
             db.query(ServiceStandard).delete()
             db.query(Category).delete()
@@ -211,6 +220,29 @@ def seed_data(reset: bool = False, load_sample: bool = False) -> IngestReport | 
                 f"Sample ingest complete: accepted={report.accepted}, "
                 f"rejected={report.rejected}, duplicates={report.duplicates}"
             )
+
+        if run_pipeline_flag:
+            admin_user = db.query(User).filter(User.email == "admin@nivara.gov.in").first()
+            if admin_user is None:
+                raise RuntimeError("Admin user not found; cannot record pipeline_runs.triggered_by")
+            t0 = time.perf_counter()
+            summary = run_pipeline(
+                db=db,
+                triggered_by=admin_user.id,
+                actor_id=None,
+                department_id=None,
+            )
+            elapsed = time.perf_counter() - t0
+            print(
+                f"Pipeline complete: complaints_processed={summary.run.complaints_processed}, "
+                f"clusters_written={summary.run.clusters_written}, "
+                f"embedding_method={summary.run.embedding_method}, "
+                f"blocks={summary.block_count}, "
+                f"largest_block={summary.largest_block_size}, "
+                f"cache_hits={summary.cache_hits}, "
+                f"cache_misses={summary.cache_misses}, "
+                f"elapsed_s={elapsed:.2f}"
+            )
     finally:
         db.close()
 
@@ -225,5 +257,14 @@ if __name__ == "__main__":
         action="store_true",
         help="Load synthetic sample CSV through the ingest service",
     )
+    parser.add_argument(
+        "--run-pipeline",
+        action="store_true",
+        help="Run embed and cluster pipeline for all departments",
+    )
     args = parser.parse_args()
-    seed_data(reset=args.reset, load_sample=args.load_sample)
+    seed_data(
+        reset=args.reset,
+        load_sample=args.load_sample,
+        run_pipeline_flag=args.run_pipeline,
+    )

@@ -39,6 +39,10 @@ frontend/.vite/
 *.sql
 data/dumps/
 
+# Embedding cache
+.embedding_cache/
+backend/.embedding_cache/
+
 # Synthetic data output is committed
 !data/output/*.csv
 

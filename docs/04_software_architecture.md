@@ -77,7 +77,7 @@ Check current versions and APIs in official documentation before pinning.
 - `docker-compose.yml`, `.env.example`, `README.md`, `AGENTS.md`
 
 ## 7. Configuration
-All settings come from environment variables through one typed config object: database URL, JWT secret and expiry, Gemini key, allowed origins, upload limits, repeat window, location dominance threshold, thresholds. No secrets in the repo. `.env.example` lists names only.
+All settings come from environment variables through one typed config object: database URL, JWT secret and expiry, Gemini key, allowed origins, upload limits, repeat window, location dominance threshold, embedding model name and cache directory, cluster distance threshold, random seed, thresholds. No secrets in the repo. `.env.example` lists names only.
 
 ## 8. Error handling and logging
 - Central exception handlers map errors to the standard body.

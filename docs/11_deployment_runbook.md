@@ -33,6 +33,10 @@ Hosting plans, free-tier limits and CLI commands change often. Check each provid
 | MAX_UPLOAD_MB, MAX_ROWS, MAX_TEXT_LENGTH | Upload and text length limits | Set conservatively (default max text 5000) |
 | REPEAT_WINDOW_DAYS | Recurrence window | Default 30 |
 | LOCATION_DOMINANCE_THRESHOLD | Share of complaints needed to locate a cluster at ward or block | Default 0.6 |
+| EMBEDDING_MODEL_NAME | Sentence-transformers model ID | Default `intfloat/multilingual-e5-small` |
+| EMBEDDING_CACHE_DIR | Directory for on-disk embedding vector cache | Default `.embedding_cache` |
+| CLUSTER_DISTANCE_THRESHOLD | Cosine distance threshold for agglomerative clustering | Default 0.35 (tuned on train split) |
+| RANDOM_SEED | Seed for deterministic evaluation and pipeline runs | Default 42 |
 | SALT_SECRET | Hashing source references | Long random value |
 | VITE_API_BASE_URL | Frontend build variable | Backend URL |
 | DEMO_USER_PASSWORD | Initial password for demo accounts in seed script | Development / demo only |

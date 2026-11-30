@@ -34,16 +34,16 @@ class Cluster(Base):
     location_level: Mapped[str] = mapped_column(String, nullable=False)
     location_share: Mapped[float] = mapped_column(Float, nullable=False)
     size: Mapped[int] = mapped_column(Integer, nullable=False)
-    repeat_rate: Mapped[float] = mapped_column(Float, nullable=False)
-    reopen_rate: Mapped[float] = mapped_column(Float, nullable=False)
-    fast_close_return_rate: Mapped[float] = mapped_column(Float, nullable=False)
-    root_cause_code: Mapped[str] = mapped_column(
-        String, ForeignKey("root_causes.code"), nullable=False
+    repeat_rate: Mapped[float | None] = mapped_column(Float, nullable=True)
+    reopen_rate: Mapped[float | None] = mapped_column(Float, nullable=True)
+    fast_close_return_rate: Mapped[float | None] = mapped_column(Float, nullable=True)
+    root_cause_code: Mapped[str | None] = mapped_column(
+        String, ForeignKey("root_causes.code"), nullable=True
     )
-    confidence: Mapped[float] = mapped_column(Float, nullable=False)
-    source: Mapped[str] = mapped_column(String, nullable=False)
-    summary: Mapped[str] = mapped_column(String, nullable=False)
-    evidence_ids: Mapped[list[Any]] = mapped_column(JSON, nullable=False)
+    confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
+    source: Mapped[str | None] = mapped_column(String, nullable=True)
+    summary: Mapped[str | None] = mapped_column(String, nullable=True)
+    evidence_ids: Mapped[list[Any] | None] = mapped_column(JSON, nullable=True)
     first_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     last_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     status: Mapped[str] = mapped_column(String, nullable=False)

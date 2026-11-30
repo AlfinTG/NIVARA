@@ -93,6 +93,8 @@ Rule: officer requires `district_scope`; supervisor requires `department_scope`;
 | first_seen, last_seen | timestamp | not null | Time span |
 | status | text | enum: new, reviewed, actioned, resolved | Workflow state |
 
+> **Note:** `repeat_rate`, `reopen_rate`, `fast_close_return_rate`, `root_cause_code`, `confidence`, `source`, `summary`, and `evidence_ids` are nullable only between Phase 4 clustering and the end of the pipeline (Phase 5). A completed Phase 5 pipeline run leaves none of these fields null.
+
 ### root_causes (taxonomy)
 
 | Field | Type | Constraints | Description |

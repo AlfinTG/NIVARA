@@ -30,7 +30,7 @@ Time limit and team size are not confirmed. Phases are ordered by value. If time
 - **Done when:** redaction and ingest tests pass, and a stored row is verified to contain no PII.
 
 ## Phase 4: Embeddings and clustering
-- Embedding service with cache and TF-IDF fallback; block-wise clustering.
+- Embedding service with cache and TF-IDF fallback; block-wise clustering; minimal pipeline run (`POST /api/v1/pipeline/run`, `GET /api/v1/pipeline/runs`) for embed and cluster only.
 - **Done when:** planted groups are recovered (report the real ARI and purity).
 
 ## Phase 5: Signals and root cause

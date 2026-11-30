@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,6 +16,12 @@ class Settings(BaseSettings):
     # External APIs & Toggles
     GEMINI_API_KEY: str | None = None
     LLM_ENABLED: bool = False
+
+    # Embeddings & Clustering
+    EMBEDDING_MODEL_NAME: str = "intfloat/multilingual-e5-small"
+    EMBEDDING_CACHE_DIR: str = ".embedding_cache"
+    CLUSTER_DISTANCE_THRESHOLD: float = Field(default=0.35, gt=0.0, le=2.0)
+    RANDOM_SEED: int = Field(default=42, ge=0)
 
     # Networking & Ingest Limits
     ALLOWED_ORIGINS: str = "http://localhost:5173"
