@@ -204,3 +204,44 @@ export interface AuditLogListResponse {
   limit: number;
   offset: number;
 }
+
+// ---------------------------------------------------------------------------
+// Alerts
+// ---------------------------------------------------------------------------
+
+export type AlertType = 'spike' | 'repeat_surge' | 'fast_close_return';
+export type AlertSeverity = 'low' | 'medium' | 'high';
+
+export const ALERT_TYPE_LABELS: Record<AlertType, string> = {
+  spike: 'Volume spike',
+  repeat_surge: 'Repeat surge',
+  fast_close_return: 'Fast-close return',
+};
+
+export const ALERT_SEVERITY_ICONS: Record<AlertSeverity, string> = {
+  low: '⚠',
+  medium: '⚠⚠',
+  high: '🔴',
+};
+
+export interface AlertItem {
+  id: string;
+  cluster_id: string;
+  type: AlertType;
+  severity: AlertSeverity;
+  created_at: string;
+  acknowledged: boolean;
+}
+
+export interface AlertListResponse {
+  items: AlertItem[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface AcknowledgeResponse {
+  id: string;
+  acknowledged: boolean;
+  already_acknowledged: boolean;
+}

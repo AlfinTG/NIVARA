@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listClusters } from '../api/clusters';
 import type { ClusterItem } from '../api/types';
+import { AlertsSidePanel } from '../components/AlertsSidePanel';
 import { ClusterRow } from '../components/ClusterRow';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorBanner } from '../components/ErrorBanner';
@@ -88,6 +89,8 @@ export function OverviewPage() {
           )}
         </>
       )}
+
+      <AlertsSidePanel />
     </div>
   );
 }
