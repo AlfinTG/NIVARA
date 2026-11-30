@@ -106,6 +106,12 @@ def test_e1_p1_volume_and_repeat_rate_drop_after_d(tmp_path: Path) -> None:
 
     assert len(before_repeats) > len(after_repeats)
     assert (sum(after_repeats) / len(after_repeats)) < (sum(before_repeats) / len(before_repeats))
+    assert "p1_location" in meta
+    p1_loc = meta["p1_location"]
+    assert p1_loc["department"] == "Water Supply"
+    assert p1_loc["category"] == "No Water Supply"
+    assert p1_loc["block"] == "D1-B1"
+    assert p1_loc["wards"] == ["D1-B1-W01", "D1-B1-W02"]
 
 
 def test_no_p6_in_ground_truth(tmp_path: Path) -> None:

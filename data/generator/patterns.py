@@ -546,6 +546,13 @@ def generate_all_rows(
         "seed": seed,
         "end_date": _iso(end_date),
         "e1_date_d": _iso(e1_date),
+        "p1_location": {
+            "department": "Water Supply",
+            "category": "No Water Supply",
+            "district": "Bhopal",
+            "block": "D1-B1",
+            "wards": list(p1_wards),
+        },
         "p8_spike_start": _iso(spike_start),
         "p8_spike_end": _iso(spike_end),
         "total_rows": len(sorted_main),

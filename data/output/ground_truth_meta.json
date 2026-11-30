@@ -2,6 +2,16 @@
   "seed": 42,
   "end_date": "2026-11-01T18:00:00Z",
   "e1_date_d": "2026-08-09T18:00:00Z",
+  "p1_location": {
+    "department": "Water Supply",
+    "category": "No Water Supply",
+    "district": "Bhopal",
+    "block": "D1-B1",
+    "wards": [
+      "D1-B1-W01",
+      "D1-B1-W02"
+    ]
+  },
   "p8_spike_start": "2026-06-13T18:00:00Z",
   "p8_spike_end": "2026-06-27T18:00:00Z",
   "total_rows": 8000,
