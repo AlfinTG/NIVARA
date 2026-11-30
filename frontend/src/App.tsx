@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
 import { RequireAuth } from './auth/RequireAuth';
 import { Layout } from './components/Layout';
+import { AuditLogPage } from './pages/AuditLogPage';
 import { ClusterDetailPage } from './pages/ClusterDetailPage';
 import { ClustersListPage } from './pages/ClustersListPage';
 import { InterventionsPage } from './pages/InterventionsPage';
@@ -26,6 +27,14 @@ export default function App() {
           <Route path="/clusters" element={<ClustersListPage />} />
           <Route path="/clusters/:id" element={<ClusterDetailPage />} />
           <Route path="/interventions" element={<InterventionsPage />} />
+          <Route
+            path="/audit"
+            element={
+              <RequireAuth allowedRoles={['admin']}>
+                <AuditLogPage />
+              </RequireAuth>
+            }
+          />
         </Route>
         <Route path="*" element={<Navigate to="/overview" replace />} />
       </Routes>

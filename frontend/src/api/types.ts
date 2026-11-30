@@ -182,3 +182,25 @@ export interface InterventionListResponse {
   limit: number;
   offset: number;
 }
+
+// ---------------------------------------------------------------------------
+// Audit log
+// ---------------------------------------------------------------------------
+
+export interface AuditLogItem {
+  id: string;
+  timestamp: string;
+  actor_id: string | null;
+  action: string;
+  entity: string;
+  entity_id: string;
+  input_hash: string | null;
+  output_snapshot: Record<string, unknown> | null;
+}
+
+export interface AuditLogListResponse {
+  items: AuditLogItem[];
+  total: number;
+  limit: number;
+  offset: number;
+}
