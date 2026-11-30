@@ -192,9 +192,7 @@ describe('AlertsPage', () => {
     }
     expect(screen.getByText('Repeat surge')).toBeInTheDocument();
 
-    await waitFor(async () => {
-      expect(await axe(container)).toHaveNoViolations();
-    });
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it('shows Acknowledge button for officer on unacknowledged alert', async () => {
