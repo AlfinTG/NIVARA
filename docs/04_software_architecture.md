@@ -130,4 +130,6 @@ evidence and timeline points are filtered to the officer's district. Known limit
 cluster-level aggregates (`size`, `repeat_rate`, etc.) reflect all complaints in
 the cluster across districts, while complaint text and timeline points from
 other districts stay hidden.
+- `GET /clusters/{id}/suggested-actions` returns the effective root-cause code (`edited_code` if latest review is `edited`, `OTHER_UNCLEAR` if `rejected`, else AI hypothesis), `cause_origin`, and static templates (403 for admin, 404 out of scope).
+- `PATCH /interventions/{id}/status` enforces conditional status transitions (`UPDATE ... WHERE status = <expected>`), returning 400 `INVALID_TRANSITION`, 403 for disallowed roles, 404 out of scope, and 409 `STATUS_CHANGED` on concurrent modification. `POST /pipeline/run` continues to return 409 when protected clusters exist.
 

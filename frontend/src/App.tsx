@@ -4,6 +4,7 @@ import { RequireAuth } from './auth/RequireAuth';
 import { Layout } from './components/Layout';
 import { ClusterDetailPage } from './pages/ClusterDetailPage';
 import { ClustersListPage } from './pages/ClustersListPage';
+import { InterventionsPage } from './pages/InterventionsPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { SignInPage } from './pages/SignInPage';
 import './styles/tokens.css';
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/overview" element={<OverviewPage />} />
           <Route path="/clusters" element={<ClustersListPage />} />
           <Route path="/clusters/:id" element={<ClusterDetailPage />} />
+          <Route path="/interventions" element={<InterventionsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/overview" replace />} />
       </Routes>

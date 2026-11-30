@@ -26,7 +26,7 @@ from sqlalchemy.orm import sessionmaker
 from app.core.config import get_settings
 from app.core.errors import AppError
 from app.core.security import hash_password
-from app.models.enums import InterventionStatus, RootCauseCode, UserRole
+from app.models.enums import ClusterStatus, InterventionStatus, RootCauseCode, UserRole
 from app.models.orm.clusters import Cluster
 from app.models.orm.complaints import Complaint
 from app.models.orm.ops import AuditLog, PipelineRun
@@ -146,16 +146,6 @@ def _create_demo_intervention(db, *, meta_path: Path, window_weeks: int) -> None
         return
 
     target = candidates[0]
-    existing = db.query(Intervention).filter(Intervention.cluster_id == target.id).first()
-    if existing is not None:
-        print("Demo intervention already exists for P1 cluster (idempotent skip).")
-        return
-
-    supervisor = db.query(User).filter(User.email == "supervisor@nivara.gov.in").first()
-    if supervisor is None:
-        print("Skipping --demo-intervention: supervisor user not found.")
-        return
-
     cluster_complaints = db.query(Complaint).filter(Complaint.cluster_id == target.id).all()
     sig_inputs = [
         SignalComplaintInput(
@@ -176,6 +166,31 @@ def _create_demo_intervention(db, *, meta_path: Path, window_weeks: int) -> None
         window_weeks=window_weeks,
     )
 
+    existing = db.query(Intervention).filter(Intervention.cluster_id == target.id).first()
+    if existing is not None:
+        if (
+            existing.baseline_window_count is None
+            or existing.post_window_count is None
+        ):
+            existing.baseline_window_count = rates.baseline_count
+            existing.post_window_count = rates.post_count
+            if target.status in (ClusterStatus.NEW.value, ClusterStatus.REVIEWED.value):
+                target.status = ClusterStatus.ACTIONED.value
+            db.commit()
+            print(
+                f"Demo intervention backfilled: cluster_id={target.id}, "
+                f"baseline_repeat_rate={existing.baseline_repeat_rate} (n={rates.baseline_count}), "
+                f"post_repeat_rate={existing.post_repeat_rate} (n={rates.post_count})"
+            )
+        else:
+            print("Demo intervention already exists for P1 cluster (idempotent skip).")
+        return
+
+    supervisor = db.query(User).filter(User.email == "supervisor@nivara.gov.in").first()
+    if supervisor is None:
+        print("Skipping --demo-intervention: supervisor user not found.")
+        return
+
     intervention = Intervention(
         cluster_id=target.id,
         action_text=(
@@ -189,7 +204,11 @@ def _create_demo_intervention(db, *, meta_path: Path, window_weeks: int) -> None
         closed_at=date_d,
         baseline_repeat_rate=rates.baseline_repeat_rate,
         post_repeat_rate=rates.post_repeat_rate,
+        baseline_window_count=rates.baseline_count,
+        post_window_count=rates.post_count,
     )
+    if target.status in (ClusterStatus.NEW.value, ClusterStatus.REVIEWED.value):
+        target.status = ClusterStatus.ACTIONED.value
     db.add(intervention)
     db.flush()
     db.add(
@@ -203,8 +222,8 @@ def _create_demo_intervention(db, *, meta_path: Path, window_weeks: int) -> None
                 "status": intervention.status,
                 "baseline_repeat_rate": rates.baseline_repeat_rate,
                 "post_repeat_rate": rates.post_repeat_rate,
-                "baseline_count": rates.baseline_count,
-                "post_count": rates.post_count,
+                "baseline_window_count": rates.baseline_count,
+                "post_window_count": rates.post_count,
             },
         )
     )

@@ -9,6 +9,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Index,
+    Integer,
     String,
     Uuid,
 )
@@ -60,11 +61,21 @@ class Intervention(Base):
     closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     baseline_repeat_rate: Mapped[float | None] = mapped_column(Float, nullable=True)
     post_repeat_rate: Mapped[float | None] = mapped_column(Float, nullable=True)
+    baseline_window_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    post_window_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     __table_args__ = (
         CheckConstraint(
             "status IN ('proposed', 'accepted', 'in_progress', 'done', 'dropped')",
             name="ck_interventions_status",
+        ),
+        CheckConstraint(
+            "baseline_window_count IS NULL OR baseline_window_count >= 0",
+            name="ck_interventions_baseline_window_count",
+        ),
+        CheckConstraint(
+            "post_window_count IS NULL OR post_window_count >= 0",
+            name="ck_interventions_post_window_count",
         ),
         Index("ix_interventions_cluster_status", "cluster_id", "status"),
     )

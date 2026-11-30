@@ -43,7 +43,7 @@ Time limit and team size are not confirmed. Phases are ordered by value. If time
 - **Done when:** a user can go from the queue to a reviewed cluster with the keyboard only.
 
 ## Phase 7: Intervention loop (MVP complete)
-- Intervention creation from templates, status flow, board, before and after repeat rate.
+- Intervention creation from templates, status flow, board, before and after repeat rate (live-created interventions remain baseline-only because synthetic data ends in the past; only seeded E1 shows post-window rates).
 - **Done when:** the full demo path works end to end on seed data.
 
 ## Phase 8: Extras

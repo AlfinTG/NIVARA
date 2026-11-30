@@ -46,10 +46,10 @@ Filters for department, district, root cause and status (language filter omitted
 - Evidence block: the cited complaints, redacted, with dates and statuses.
 - Timeline: complaints and closures over time, showing closure followed by return.
 - Review controls: Accept, Edit cause, Reject, with a note field; review history shows reviewer role and date only (never email or user ID).
-- Suggested actions: templates the officer can adopt and edit into an intervention.
+- Suggested actions: templates the officer can adopt and edit into an intervention (officer/supervisor; admin sees a no-permission note).
 
 ### 4.6 Interventions board
-Columns: Proposed, Accepted, In progress, Done. Each card shows action, owner, due date, and for completed ones the before and after repeat rate with a plain note that this shows association, not proof.
+Columns: Proposed, Accepted, In progress, Done, with a Dropped list shown below the columns. Each card shows action, owner role, due date, and for completed ones the before and after repeat rates with window counts (or a pending-data note when the follow-up window is not covered by the data) and a plain note that this shows association, not proof. Status moves use role-filtered action buttons (no drag-and-drop).
 
 ### 4.7 Map
 A schematic tile map: one square per ward, grouped by block, shaded by repeat rate, with a legend and a text rate inside each tile. A data table beside it is the complete view. Selecting a tile or row filters the cluster list. Ward codes are fictional, so there is no geographic basemap.

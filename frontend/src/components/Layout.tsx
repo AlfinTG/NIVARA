@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext';
 import { SyntheticBanner } from './SyntheticBanner';
 
 function getPageTitle(pathname: string): string {
+  if (pathname.startsWith('/interventions')) return 'Interventions - Nivara';
   if (pathname.startsWith('/clusters/')) return 'Cluster detail - Nivara';
   if (pathname.startsWith('/clusters')) return 'Clusters - Nivara';
   return 'Overview - Nivara';
@@ -26,6 +27,7 @@ export function Layout() {
 
   const isOverview = location.pathname === '/overview' || location.pathname === '/';
   const isClusters = location.pathname.startsWith('/clusters');
+  const isInterventions = location.pathname.startsWith('/interventions');
 
   return (
     <div>
@@ -60,6 +62,11 @@ export function Layout() {
             <li>
               <Link to="/clusters" aria-current={isClusters ? 'page' : undefined}>
                 Clusters
+              </Link>
+            </li>
+            <li>
+              <Link to="/interventions" aria-current={isInterventions ? 'page' : undefined}>
+                Interventions
               </Link>
             </li>
           </ul>

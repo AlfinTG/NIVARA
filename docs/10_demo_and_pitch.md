@@ -34,7 +34,7 @@ Do not say: revolutionary, first of its kind, proven in the real world, or any a
 | 2:00 | Closed but returned | Timeline view | This was closed in two days, and returned within three weeks, so it was not fixed |
 | 2:30 | Review | Accept or edit the cause | The officer decides; nothing happens automatically |
 | 3:00 | Intervene | Create an action from a template | A preventive action, not another ticket |
-| 3:30 | Result | Completed intervention with before and after | Repeats fell after the action; this shows association, and the pilot would test it properly. Say this is a planted effect in synthetic data. |
+| 3:30 | Result | Completed intervention with before and after | Repeats fell after the action; this shows association, and the pilot would test it properly. Say this is a planted effect in synthetic data (only the seeded E1 intervention has post-window data; live-created interventions remain baseline-only until new data arrives). |
 | 4:15 | Alerts and map | Spike alert, ward map and table view | We catch new problems early and show where |
 | 4:40 | Trust | Audit log, LLM-off fallback | Every AI output is logged; the system works without an external model |
 | 5:00 | Close | Metrics page | The five success measures from the brief |

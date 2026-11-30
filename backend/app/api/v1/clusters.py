@@ -17,12 +17,14 @@ from app.models.schemas.clusters import (
     ReviewCreateRequest,
     ReviewItem,
 )
+from app.models.schemas.interventions import SuggestedActionsResponse
 from app.services.clusters import (
     create_cluster_review,
     get_cluster_detail,
     list_cluster_evidence,
     list_clusters,
 )
+from app.services.interventions import get_suggested_actions
 
 router = APIRouter(prefix="/clusters", tags=["clusters"])
 
@@ -78,6 +80,15 @@ def get_cluster_evidence(
     return list_cluster_evidence(
         db, cluster_id=cluster_id, user=current_user, limit=limit, offset=offset
     )
+
+
+@router.get("/{cluster_id}/suggested-actions", response_model=SuggestedActionsResponse)
+def get_cluster_suggested_actions(
+    cluster_id: uuid.UUID,
+    current_user: User = Depends(require_role(UserRole.OFFICER, UserRole.SUPERVISOR)),
+    db: Session = Depends(get_db),
+) -> SuggestedActionsResponse:
+    return get_suggested_actions(db, cluster_id=cluster_id, user=current_user)
 
 
 @router.post("/{cluster_id}/reviews", response_model=ReviewItem)

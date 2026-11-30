@@ -11,6 +11,7 @@ import { ErrorBanner } from '../components/ErrorBanner';
 import { EvidenceCard } from '../components/EvidenceCard';
 import { ReviewPanel } from '../components/ReviewPanel';
 import { SignalMeter } from '../components/SignalMeter';
+import { SuggestedActionsPanel } from '../components/SuggestedActionsPanel';
 import { Timeline } from '../components/Timeline';
 
 const EVIDENCE_PAGE_SIZE = 10;
@@ -236,12 +237,19 @@ export function ClusterDetailPage() {
       </section>
 
       {user && (
-        <ReviewPanel
-          clusterId={detail.id}
-          userRole={user.role}
-          reviews={detail.reviews}
-          onReviewSubmitted={handleReviewSubmitted}
-        />
+        <>
+          <ReviewPanel
+            clusterId={detail.id}
+            userRole={user.role}
+            reviews={detail.reviews}
+            onReviewSubmitted={handleReviewSubmitted}
+          />
+          <SuggestedActionsPanel
+            clusterId={detail.id}
+            userRole={user.role}
+            reviewDecisionKey={`${detail.latest_review_decision ?? ''}-${detail.reviews.length}`}
+          />
+        </>
       )}
     </div>
   );

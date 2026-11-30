@@ -131,6 +131,10 @@ Multiple reviews per cluster are allowed; the latest review (by `created_at`) is
 | created_at, closed_at | timestamp | closed_at nullable | Timing |
 | baseline_repeat_rate | real | nullable | Repeat rate before the action |
 | post_repeat_rate | real | nullable | Repeat rate after a follow-up window |
+| baseline_window_count | integer | nullable, >= 0 | Complaints in the baseline window |
+| post_window_count | integer | nullable, >= 0 | Complaints in the post window |
+
+Intervention status transitions: `proposed -> accepted` (supervisor), `proposed -> dropped` (officer/supervisor), `accepted -> in_progress` (officer/supervisor), `in_progress -> done` (officer/supervisor), `accepted/in_progress -> dropped` (supervisor); `done` and `dropped` are terminal. Accepting an intervention promotes the cluster from `new` or `reviewed` to `actioned` (never moves backwards, never sets `resolved` in v1). Baseline repeat rate at creation is measured over `INTERVENTION_WINDOW_WEEKS` ending at `as_of_data` (latest `created_at` in the cluster, not `now()`). Post repeat rate on `done` is computed only if `as_of_data >= closed_at + window`; otherwise both post fields remain null.
 
 ### alerts
 

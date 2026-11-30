@@ -132,3 +132,53 @@ export interface ReviewCreateRequest {
   edited_code?: RootCauseCode | null;
   note?: string | null;
 }
+
+export type InterventionStatus = 'proposed' | 'accepted' | 'in_progress' | 'done' | 'dropped';
+export type MeasurementNote = 'measured' | 'baseline_only_pending_data' | 'not_applicable';
+
+export interface ActionTemplate {
+  template_id: string;
+  action_text: string;
+  owner_role: string;
+  suggested_due_days: number;
+}
+
+export interface SuggestedActionsResponse {
+  cluster_id: string;
+  effective_root_cause_code: RootCauseCode;
+  cause_origin: 'ai_hypothesis' | 'officer_edit' | 'rejected_fallback';
+  templates: ActionTemplate[];
+}
+
+export interface InterventionCreateRequest {
+  cluster_id: string;
+  action_text: string;
+  owner_role: string;
+  due_date?: string | null;
+  template_id?: string | null;
+}
+
+export interface InterventionItem {
+  id: string;
+  cluster_id: string;
+  cluster_label: string;
+  action_text: string;
+  owner_role: string;
+  status: InterventionStatus;
+  due_date: string | null;
+  created_at: string;
+  closed_at: string | null;
+  baseline_repeat_rate: number | null;
+  baseline_window_count: number | null;
+  post_repeat_rate: number | null;
+  post_window_count: number | null;
+  measurement_note: MeasurementNote;
+  creator_role: UserRole;
+}
+
+export interface InterventionListResponse {
+  items: InterventionItem[];
+  total: number;
+  limit: number;
+  offset: number;
+}
