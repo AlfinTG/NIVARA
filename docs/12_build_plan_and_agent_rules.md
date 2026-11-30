@@ -38,6 +38,7 @@ Time limit and team size are not confirmed. Phases are ordered by value. If time
 - **Done when:** signal fixtures match hand calculations; invalid model output falls back; pipeline runs with the LLM off.
 
 ## Phase 6: Core UI
+- Backend cluster read (`GET /clusters`, `GET /clusters/{id}`, `GET /clusters/{id}/evidence`) and review (`POST /clusters/{id}/reviews`) routes.
 - Sign in, Overview queue, Clusters list, Cluster detail with evidence and review controls.
 - **Done when:** a user can go from the queue to a reviewed cluster with the keyboard only.
 

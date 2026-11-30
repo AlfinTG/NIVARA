@@ -28,16 +28,16 @@ A left navigation with a skip-to-content link; the current page is marked with `
 Email and password, clear error text, no hint about which field was wrong beyond a generic message.
 
 ### 4.2 Overview: the fix-first queue
-- Top row: five summary figures (repeat rate, open clusters, emerging alerts, action closure rate, review acceptance), each with a one-line definition.
+- Top row: summary figures (in Phase 6: two tiles — **Clusters to review** and **Clusters in scope**; remaining tiles and alerts side panel arrive in Phase 8), each with a one-line definition.
 - Main area: ranked list of clusters by impact (size times repeat rate), each row showing service, area, likely root cause, confidence badge and a status.
-- Side panel: newest alerts.
+- Side panel: newest alerts (Phase 8).
 - A banner states that the data is synthetic in the demo.
 
 ### 4.3 Upload & Run
 Drag-and-drop plus a normal file button, a column checklist, a row-level error report, and a Run button with step-by-step progress (clean, group, measure, hypothesize). A run record is shown afterwards with counts and any fallback used.
 
 ### 4.4 Clusters list
-Filters for department, district, root cause, status and language; sortable columns; pagination; the same data is always a real HTML table.
+Filters for department, district, root cause and status (language filter omitted because language is per complaint, not per cluster); sortable columns; pagination; the same data is always a real HTML table.
 
 ### 4.5 Cluster detail (the core screen)
 - Header: service, area, time span, size.
@@ -45,7 +45,7 @@ Filters for department, district, root cause, status and language; sortable colu
 - Hypothesis block: root cause, confidence, summary, a clear label that this is a hypothesis.
 - Evidence block: the cited complaints, redacted, with dates and statuses.
 - Timeline: complaints and closures over time, showing closure followed by return.
-- Review controls: Accept, Edit cause, Reject, with a note field.
+- Review controls: Accept, Edit cause, Reject, with a note field; review history shows reviewer role and date only (never email or user ID).
 - Suggested actions: templates the officer can adopt and edit into an intervention.
 
 ### 4.6 Interventions board

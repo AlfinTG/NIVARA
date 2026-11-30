@@ -1,0 +1,73 @@
+import { useEffect } from 'react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
+import { SyntheticBanner } from './SyntheticBanner';
+
+function getPageTitle(pathname: string): string {
+  if (pathname.startsWith('/clusters/')) return 'Cluster detail - Nivara';
+  if (pathname.startsWith('/clusters')) return 'Clusters - Nivara';
+  return 'Overview - Nivara';
+}
+
+export function Layout() {
+  const { user, signOut } = useAuth();
+  const location = useLocation();
+
+  useEffect(() => {
+    document.title = getPageTitle(location.pathname);
+    const h1 = document.querySelector('main h1');
+    if (h1 instanceof HTMLElement) {
+      if (!h1.hasAttribute('tabindex')) {
+        h1.setAttribute('tabindex', '-1');
+      }
+      h1.focus();
+    }
+  }, [location.pathname]);
+
+  const isOverview = location.pathname === '/overview' || location.pathname === '/';
+  const isClusters = location.pathname.startsWith('/clusters');
+
+  return (
+    <div>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+      <header className="app-header">
+        <SyntheticBanner />
+        <div className="header-bar">
+          <span className="brand-title">Nivara</span>
+          {user && (
+            <div className="header-user">
+              <span>
+                Signed in as {user.role}
+                {user.district_scope ? ` (${user.district_scope})` : ''}
+              </span>
+              <button type="button" className="btn" onClick={signOut}>
+                Sign out
+              </button>
+            </div>
+          )}
+        </div>
+      </header>
+      <div className="app-shell">
+        <nav className="side-nav" aria-label="Main navigation">
+          <ul>
+            <li>
+              <Link to="/overview" aria-current={isOverview ? 'page' : undefined}>
+                Overview
+              </Link>
+            </li>
+            <li>
+              <Link to="/clusters" aria-current={isClusters ? 'page' : undefined}>
+                Clusters
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <main id="main-content" tabIndex={-1}>
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}

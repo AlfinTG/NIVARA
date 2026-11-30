@@ -123,4 +123,11 @@ Prefix `/api/v1`. Officer rows are scoped by district, supervisor rows by depart
 Assumptions: admin is read-only everywhere except user management. Moving an
 intervention from `proposed` to `accepted` needs a supervisor (doc 03). User
 management is done by the seed script in the demo, with no user routes.
+Out-of-scope or unknown cluster IDs return 404 (not 403) on cluster read and
+review routes. For officers, cluster scoping uses `EXISTS` on `Complaint.district`
+(so ward/block clusters with null `clusters.district` remain visible), and
+evidence and timeline points are filtered to the officer's district. Known limit:
+cluster-level aggregates (`size`, `repeat_rate`, etc.) reflect all complaints in
+the cluster across districts, while complaint text and timeline points from
+other districts stay hidden.
 

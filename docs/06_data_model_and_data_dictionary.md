@@ -115,6 +115,8 @@ Rule: officer requires `district_scope`; supervisor requires `department_scope`;
 | note | text | nullable | Reason |
 | created_at | timestamp | not null | Time |
 
+Multiple reviews per cluster are allowed; the latest review (by `created_at`) is the current decision.
+
 ### interventions
 
 | Field | Type | Constraints | Description |

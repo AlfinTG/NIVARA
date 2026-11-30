@@ -1,19 +1,32 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './auth/AuthContext';
+import { RequireAuth } from './auth/RequireAuth';
+import { Layout } from './components/Layout';
+import { ClusterDetailPage } from './pages/ClusterDetailPage';
+import { ClustersListPage } from './pages/ClustersListPage';
+import { OverviewPage } from './pages/OverviewPage';
+import { SignInPage } from './pages/SignInPage';
 import './styles/tokens.css';
 
 export default function App() {
   return (
-    <div>
-      <a href="#main-content" className="skip-link">
-        Skip to content
-      </a>
-      <header className="app-header">
-        <div className="demo-banner" role="region" aria-label="Demo status notice">
-          Demo data is synthetic
-        </div>
-      </header>
-      <main id="main-content" tabIndex={-1}>
-        <h1>Nivara</h1>
-      </main>
-    </div>
+    <AuthProvider>
+      <Routes>
+        <Route path="/signin" element={<SignInPage />} />
+        <Route
+          element={
+            <RequireAuth allowedRoles={['officer', 'supervisor', 'admin']}>
+              <Layout />
+            </RequireAuth>
+          }
+        >
+          <Route path="/" element={<Navigate to="/overview" replace />} />
+          <Route path="/overview" element={<OverviewPage />} />
+          <Route path="/clusters" element={<ClustersListPage />} />
+          <Route path="/clusters/:id" element={<ClusterDetailPage />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/overview" replace />} />
+      </Routes>
+    </AuthProvider>
   );
 }
