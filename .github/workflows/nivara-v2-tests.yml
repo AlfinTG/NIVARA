@@ -2,6 +2,16 @@ name: Nivara V2 Branch Tests
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - dev/nivara-v2-audit
+    paths:
+      - "backend/**"
+      - ".github/workflows/nivara-v2-tests.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/nivara-v2-tests.yml"
 
 permissions:
   contents: read
@@ -15,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: dev/nivara-v2-audit
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --group dev
       - run: uv run pytest -q
