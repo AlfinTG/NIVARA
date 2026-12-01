@@ -149,7 +149,7 @@ def test_ingest_upload_rejects_invalid_utf8(
     resp = client.post(
         "/api/v1/ingest/upload",
         headers={"Authorization": f"Bearer {sup_tok}"},
-        files={"file": ("invalid_encoding.csv", b"\\xff\\xfe\\xfa", "text/csv")},
+        files={"file": ("invalid_encoding.csv", bytes([0xff, 0xfe, 0xfa]), "text/csv")},
     )
     assert resp.status_code == 400
     assert resp.json()["code"] == "INVALID_ENCODING"
