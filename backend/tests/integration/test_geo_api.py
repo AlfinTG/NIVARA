@@ -251,3 +251,36 @@ def test_geo_supervisor_sees_all_districts(
     districts = {c["district"] for c in cells}
     assert "Bhopal" in districts
     assert "Indore" in districts
+
+
+def test_geo_supervisor_scoped_to_department(
+    client: TestClient,
+    temp_db: Session,
+    seed_test_users: dict[str, User],
+) -> None:
+    """Supervisor sees only their department's aggregates across districts."""
+    water, water_cat = _seed_reference(temp_db)
+    other = Department(id=uuid.uuid4(), name="Other Department")
+    temp_db.add(other)
+    temp_db.flush()
+    other_cat = Category(department_id=other.id, name="Other")
+    temp_db.add(other_cat)
+    temp_db.flush()
+
+    _make_complaint(
+        temp_db, water.id, water_cat.id, "Bhopal", "Block-A", "W-01", False, "sup-water"
+    )
+    _make_complaint(
+        temp_db, other.id, other_cat.id, "Bhopal", "Block-A", "W-99", False, "sup-other"
+    )
+    temp_db.commit()
+
+    token = _login(client, "supervisor@test.gov.in")
+    resp = client.get(
+        "/api/v1/geo/repeat-intensity",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert resp.status_code == 200
+    cells = resp.json()["cells"]
+    assert any(c["ward"] == "W-01" for c in cells)
+    assert not any(c["ward"] == "W-99" for c in cells)
