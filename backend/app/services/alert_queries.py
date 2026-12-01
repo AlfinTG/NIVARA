@@ -20,35 +20,14 @@ from app.models.schemas.alerts import AcknowledgeResponse, AlertItem, AlertListR
 from app.services.audit import build_audit_entry
 
 
-def _officer_alert_exists_filter(district: str):
-    """EXISTS subquery: alert is in scope if cluster has a complaint in this district."""
-    return exists().where(
-        Alert.cluster_id == Cluster.id,
-        exists().where(
-            Complaint.cluster_id == Cluster.id,
-            Complaint.district == district,
-        ),
-    )
-
-
 def _alert_in_scope(query, user: User):
-    """
-    Scope alert query by user role.
-
-    Officers: alerts whose cluster has ≥1 complaint in officer.district_scope
-              (EXISTS subquery via Complaint.district, not Alert.district).
-    Supervisors: all alerts — users table has no department field, this is a
-                 known limitation documented in docs §11.
-    Admins: unrestricted (read-only on acknowledge).
-    """
+    """Scope alerts by district for officers and department for supervisors."""
     if user.role == UserRole.ADMIN.value:
         return query
     if user.role == UserRole.OFFICER.value:
         if not user.district_scope:
             raise AppError(
-                code="FORBIDDEN",
-                message="Officer has no district scope",
-                status_code=403,
+                code="FORBIDDEN", message="Officer has no district scope", status_code=403
             )
         return query.join(Cluster, Alert.cluster_id == Cluster.id).filter(
             exists().where(
@@ -57,8 +36,13 @@ def _alert_in_scope(query, user: User):
             )
         )
     if user.role == UserRole.SUPERVISOR.value:
-        # No department_id on alerts or in users table for supervisor — return all.
-        return query
+        if not user.department_scope:
+            raise AppError(
+                code="FORBIDDEN", message="Supervisor has no department scope", status_code=403
+            )
+        return query.join(Cluster, Alert.cluster_id == Cluster.id).filter(
+            Cluster.department_id == user.department_scope
+        )
     raise AppError(code="FORBIDDEN", message="Invalid role scope", status_code=403)
 
 
@@ -70,8 +54,7 @@ def list_alerts(
     offset: int = 0,
 ) -> AlertListResponse:
     """Return paginated, role-scoped alerts. Never returns complaint text."""
-    query = db.query(Alert)
-    query = _alert_in_scope(query, user)
+    query = _alert_in_scope(db.query(Alert), user)
     total = query.count()
     rows = (
         query.order_by(Alert.created_at.desc(), Alert.id.asc())
@@ -93,33 +76,21 @@ def list_alerts(
     return AlertListResponse(items=items, total=total, limit=limit, offset=offset)
 
 
-def acknowledge_alert(
-    db: Session,
-    alert_id: uuid.UUID,
-    user: User,
-) -> AcknowledgeResponse:
-    """
-    Idempotent acknowledge. Officers may only acknowledge alerts in their district.
-    Writes an audit row on first acknowledge. Admins cannot acknowledge.
-    """
+def acknowledge_alert(db: Session, alert_id: uuid.UUID, user: User) -> AcknowledgeResponse:
+    """Idempotent acknowledge, scoped to the user's district/department."""
     if user.role == UserRole.ADMIN.value:
         raise AppError(
-            code="FORBIDDEN",
-            message="Admins cannot acknowledge alerts",
-            status_code=403,
+            code="FORBIDDEN", message="Admins cannot acknowledge alerts", status_code=403
         )
 
     alert = db.query(Alert).filter(Alert.id == alert_id).first()
     if alert is None:
         raise AppError(code="NOT_FOUND", message="Alert not found", status_code=404)
 
-    # Scope check for officers
     if user.role == UserRole.OFFICER.value:
         if not user.district_scope:
             raise AppError(
-                code="FORBIDDEN",
-                message="Officer has no district scope",
-                status_code=403,
+                code="FORBIDDEN", message="Officer has no district scope", status_code=403
             )
         in_scope = (
             db.query(Complaint)
@@ -135,27 +106,41 @@ def acknowledge_alert(
                 message="Alert is not in your district scope",
                 status_code=403,
             )
+    elif user.role == UserRole.SUPERVISOR.value:
+        if not user.department_scope:
+            raise AppError(
+                code="FORBIDDEN", message="Supervisor has no department scope", status_code=403
+            )
+        cluster = db.query(Cluster).filter(Cluster.id == alert.cluster_id).first()
+        if cluster is None or cluster.department_id != user.department_scope:
+            raise AppError(
+                code="FORBIDDEN",
+                message="Alert is not in your department scope",
+                status_code=403,
+            )
+    else:
+        raise AppError(code="FORBIDDEN", message="Invalid role scope", status_code=403)
 
     already = alert.acknowledged
     if not already:
         alert.acknowledged = True
-        audit = build_audit_entry(
-            action="alert.acknowledge",
-            entity="alert",
-            entity_id=str(alert.id),
-            actor_id=user.id,
-            output_snapshot={
-                "alert_id": str(alert.id),
-                "alert_type": alert.type,
-                "severity": alert.severity,
-                "acknowledged": True,
-            },
+        db.add(
+            build_audit_entry(
+                action="alert.acknowledge",
+                entity="alert",
+                entity_id=str(alert.id),
+                actor_id=user.id,
+                output_snapshot={
+                    "alert_id": str(alert.id),
+                    "alert_type": alert.type,
+                    "severity": alert.severity,
+                    "acknowledged": True,
+                },
+            )
         )
-        db.add(audit)
         db.commit()
     else:
         db.refresh(alert)
-
     return AcknowledgeResponse(
         id=alert.id,
         acknowledged=alert.acknowledged,
@@ -164,7 +149,5 @@ def acknowledge_alert(
 
 
 def get_unacknowledged_alert_count(db: Session, user: User) -> int:
-    """Count unacknowledged alerts in scope (for Overview side panel)."""
-    query = db.query(Alert).filter(Alert.acknowledged.is_(False))
-    query = _alert_in_scope(query, user)
+    query = _alert_in_scope(db.query(Alert).filter(Alert.acknowledged.is_(False)), user)
     return query.count()

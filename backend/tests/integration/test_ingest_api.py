@@ -123,3 +123,57 @@ def test_ingest_upload_bad_extension_and_bad_csv(
     )
     assert resp_bad.status_code == 400
     assert resp_bad.json()["code"] == "MISSING_COLUMNS"
+
+
+def test_ingest_upload_rejects_oversized_file(
+    client: TestClient, seed_test_users: dict[str, User]
+) -> None:
+    from app.core.config import get_settings
+
+    sup_tok = _login(client, "supervisor@test.gov.in")
+    max_bytes = get_settings().MAX_UPLOAD_MB * 1024 * 1024
+    payload = b"x" * (max_bytes + 1)
+    resp = client.post(
+        "/api/v1/ingest/upload",
+        headers={"Authorization": f"Bearer {sup_tok}"},
+        files={"file": ("oversized.csv", payload, "text/csv")},
+    )
+    assert resp.status_code == 413
+    assert resp.json()["code"] == "PAYLOAD_TOO_LARGE"
+
+
+def test_ingest_upload_rejects_invalid_utf8(
+    client: TestClient, seed_test_users: dict[str, User]
+) -> None:
+    sup_tok = _login(client, "supervisor@test.gov.in")
+    resp = client.post(
+        "/api/v1/ingest/upload",
+        headers={"Authorization": f"Bearer {sup_tok}"},
+        files={"file": ("invalid_encoding.csv", bytes([0xff, 0xfe, 0xfa]), "text/csv")},
+    )
+    assert resp.status_code == 400
+    assert resp.json()["code"] == "INVALID_ENCODING"
+
+
+def test_ingest_upload_deduplicates_repeated_file(
+    client: TestClient, temp_db: Session, seed_test_users: dict[str, User]
+) -> None:
+    _seed_all_departments_and_categories(temp_db)
+    sup_tok = _login(client, "supervisor@test.gov.in")
+    headers = {"Authorization": f"Bearer {sup_tok}"}
+    sample_bytes = _TINY_SAMPLE_CSV.read_bytes()
+
+    first = client.post(
+        "/api/v1/ingest/upload", headers=headers,
+        files={"file": ("sample.csv", sample_bytes, "text/csv")},
+    )
+    assert first.status_code == 200
+    assert first.json()["accepted"] > 0
+
+    second = client.post(
+        "/api/v1/ingest/upload", headers=headers,
+        files={"file": ("sample.csv", sample_bytes, "text/csv")},
+    )
+    assert second.status_code == 200
+    assert second.json()["accepted"] == 0
+    assert second.json()["duplicates"] > 0
