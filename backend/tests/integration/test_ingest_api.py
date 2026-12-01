@@ -153,3 +153,27 @@ def test_ingest_upload_rejects_invalid_utf8(
     )
     assert resp.status_code == 400
     assert resp.json()["code"] == "INVALID_ENCODING"
+
+
+def test_ingest_upload_deduplicates_repeated_file(
+    client: TestClient, temp_db: Session, seed_test_users: dict[str, User]
+) -> None:
+    _seed_all_departments_and_categories(temp_db)
+    sup_tok = _login(client, "supervisor@test.gov.in")
+    headers = {"Authorization": f"Bearer {sup_tok}"}
+    sample_bytes = _TINY_SAMPLE_CSV.read_bytes()
+
+    first = client.post(
+        "/api/v1/ingest/upload", headers=headers,
+        files={"file": ("sample.csv", sample_bytes, "text/csv")},
+    )
+    assert first.status_code == 200
+    assert first.json()["accepted"] > 0
+
+    second = client.post(
+        "/api/v1/ingest/upload", headers=headers,
+        files={"file": ("sample.csv", sample_bytes, "text/csv")},
+    )
+    assert second.status_code == 200
+    assert second.json()["accepted"] == 0
+    assert second.json()["duplicates"] > 0
