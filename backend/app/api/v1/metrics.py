@@ -20,9 +20,9 @@ router = APIRouter(prefix="/metrics", tags=["metrics"])
 
 @router.get("", response_model=MetricsResponse)
 def get_metrics(
-    current_user: User = Depends(
+    current_user: User = Depends(  # noqa: ARG001
         require_role(UserRole.OFFICER, UserRole.SUPERVISOR, UserRole.ADMIN)
     ),
     db: Session = Depends(get_db),
 ) -> MetricsResponse:
-    return compute_metrics(db, current_user)
+    return compute_metrics(db)
