@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from sqlalchemy import func, select
+from sqlalchemy import exists, func, select
 from sqlalchemy.orm import Session
 
-from app.models.enums import UserRole
+from app.core.errors import AppError\nfrom app.models.enums import UserRole
 from app.models.orm.clusters import Cluster
 from app.models.orm.complaints import Complaint
 from app.models.orm.users import User
@@ -24,13 +24,13 @@ def _scope_cluster_stmt(stmt, user: User):
         return stmt
     if user.role == UserRole.SUPERVISOR.value:
         if not user.department_scope:
-            raise ValueError("Supervisor missing department scope")
+            raise AppError(code="FORBIDDEN", message="Supervisor has no department scope", status_code=403)
         return stmt.where(Cluster.department_id == user.department_scope)
     if user.role == UserRole.OFFICER.value:
         if not user.district_scope:
-            raise ValueError("Officer missing district scope")
-        return stmt.where(Cluster.district == user.district_scope)
-    raise ValueError("Unsupported role")
+            raise AppError(code="FORBIDDEN", message="Officer has no district scope", status_code=403)
+        return stmt.where(exists().where(Complaint.cluster_id == Cluster.id, Complaint.district == user.district_scope))
+    raise AppError(code="FORBIDDEN", message="Invalid role scope", status_code=403)
 
 
 def _scope_complaint_stmt(stmt, user: User):
