@@ -13,6 +13,7 @@ from sqlalchemy import Integer, cast, func, select
 from sqlalchemy.orm import Session
 
 from app.models.orm.complaints import Complaint
+from app.models.orm.reference import Department
 from app.models.orm.users import User
 from app.models.schemas.geo import GeoCell, GeoRepeatIntensityResponse
 
@@ -36,9 +37,13 @@ def get_repeat_intensity(
         .order_by(Complaint.district, Complaint.block, Complaint.ward)
     )
 
-    # Officers are scoped to their own district
+    # Officers are scoped to their district; supervisors to their department.
     if current_user.role == "officer" and current_user.district_scope:
         stmt = stmt.where(Complaint.district == current_user.district_scope)
+    elif current_user.role == "supervisor" and current_user.department_scope:
+        stmt = stmt.where(
+            Complaint.department_id == current_user.department_scope
+        )
 
     rows = db.execute(stmt).all()
 
