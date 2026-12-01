@@ -234,20 +234,44 @@ def test_alerts_officer_district_scoped(
     assert str(ids["alert_i"]) not in returned_ids
 
 
-def test_alerts_supervisor_sees_all(
+def test_alerts_supervisor_department_scoped(
     client: TestClient,
     temp_db: Session,
     seed_test_users: dict[str, User],
 ) -> None:
-    """Supervisor sees both alerts (no department filter — known limitation)."""
+    """Supervisor sees alerts for their department, excluding foreign departments."""
     ids = _seed_alerts_fixture(temp_db, seed_test_users)
+    foreign_dept = Department(id=uuid.uuid4(), name="Roads")
+    temp_db.add(foreign_dept)
+    temp_db.flush()
+    foreign_cat = Category(department_id=foreign_dept.id, name="Potholes")
+    temp_db.add(foreign_cat)
+    temp_db.flush()
+    now = datetime(2026, 3, 1, 12, 0, tzinfo=UTC)
+    foreign_cluster = Cluster(
+        id=uuid.uuid4(), department_id=foreign_dept.id, category_id=foreign_cat.id,
+        location_level="district", district="Bhopal", block=None, ward=None,
+        location_share=1.0, size=3, repeat_rate=0.5, reopen_rate=0.0,
+        fast_close_return_rate=0.0, root_cause_code="INFRA_FAULT", confidence=0.5,
+        source="rules", summary="Foreign department cluster", evidence_ids=[],
+        first_seen=now, last_seen=now, status="new",
+    )
+    temp_db.add(foreign_cluster)
+    temp_db.flush()
+    foreign_alert = Alert(
+        id=uuid.uuid4(), cluster_id=foreign_cluster.id, type="spike",
+        severity="high", created_at=now, acknowledged=False,
+    )
+    temp_db.add(foreign_alert)
+    temp_db.commit()
+
     token = _login(client, "supervisor@test.gov.in")
     resp = client.get("/api/v1/alerts", headers={"Authorization": f"Bearer {token}"})
     assert resp.status_code == 200
-    body = resp.json()
-    returned_ids = {item["id"] for item in body["items"]}
+    returned_ids = {item["id"] for item in resp.json()["items"]}
     assert str(ids["alert_b"]) in returned_ids
     assert str(ids["alert_i"]) in returned_ids
+    assert str(foreign_alert.id) not in returned_ids
 
 
 def test_alerts_indore_officer_district_scoped(
