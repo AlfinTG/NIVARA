@@ -123,3 +123,33 @@ def test_ingest_upload_bad_extension_and_bad_csv(
     )
     assert resp_bad.status_code == 400
     assert resp_bad.json()["code"] == "MISSING_COLUMNS"
+
+
+def test_ingest_upload_rejects_oversized_file(
+    client: TestClient, seed_test_users: dict[str, User]
+) -> None:
+    from app.core.config import get_settings
+
+    sup_tok = _login(client, "supervisor@test.gov.in")
+    max_bytes = get_settings().MAX_UPLOAD_MB * 1024 * 1024
+    payload = b"x" * (max_bytes + 1)
+    resp = client.post(
+        "/api/v1/ingest/upload",
+        headers={"Authorization": f"Bearer {sup_tok}"},
+        files={"file": ("oversized.csv", payload, "text/csv")},
+    )
+    assert resp.status_code == 413
+    assert resp.json()["code"] == "PAYLOAD_TOO_LARGE"
+
+
+def test_ingest_upload_rejects_invalid_utf8(
+    client: TestClient, seed_test_users: dict[str, User]
+) -> None:
+    sup_tok = _login(client, "supervisor@test.gov.in")
+    resp = client.post(
+        "/api/v1/ingest/upload",
+        headers={"Authorization": f"Bearer {sup_tok}"},
+        files={"file": ("invalid_encoding.csv", b"\\xff\\xfe\\xfa", "text/csv")},
+    )
+    assert resp.status_code == 400
+    assert resp.json()["code"] == "INVALID_ENCODING"
